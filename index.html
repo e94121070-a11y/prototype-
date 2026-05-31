@@ -4,2395 +4,1731 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>小站大作站 – 鐵定好玩</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --tra-blue: #003d82;
-  --tra-blue-light: #005bb5;
-  --tra-blue-dark: #002458;
-  --accent-gold: #f0a500;
-  --accent-red: #d94f3d;
-  --accent-green: #2a9d5c;
-  --sea-line: #4da6c8;
-  --mountain-line: #7c5cbf;
-  --east-line: #e07b39;
-  --bg-dark: #0a0f1e;
-  --bg-card: #111827;
-  --bg-card2: #1a2235;
-  --text-primary: #f0f4ff;
-  --text-secondary: #8899bb;
-  --text-muted: #445577;
-  --border: rgba(255,255,255,0.08);
-  --shadow: 0 4px 24px rgba(0,0,0,0.4);
-  --radius: 16px;
-  --radius-sm: 10px;
+  --cream: #FDF6E3;
+  --warm-white: #FFFDF7;
+  --paper: #F5EDD4;
+  --brown-dark: #3B2314;
+  --brown-mid: #7B4A2D;
+  --brown-light: #C4895A;
+  --orange: #E8622A;
+  --orange-light: #F59B42;
+  --green: #4A7C59;
+  --green-light: #7BAF7A;
+  --red: #C0392B;
+  --gold: #D4A017;
+  --teal: #2E7D7B;
+  --sky: #AED6DC;
+  --tra-blue: #1A4A8A;
+  --tra-blue-light: #2E6DB5;
+  --sea-line: #3A8FA8;
+  --mountain-line: #7B5EA0;
+  --east-line: #D46B35;
+  --track-gray: #9E9E9E;
+  --border-warm: rgba(196,137,90,0.25);
+  --shadow-warm: 0 4px 20px rgba(59,35,20,0.12);
+  --radius: 18px;
+  --radius-sm: 12px;
 }
-
 * { margin:0; padding:0; box-sizing:border-box; }
-
+html { scroll-behavior: smooth; }
 body {
+  background: var(--cream);
+  color: var(--brown-dark);
   font-family: 'Noto Sans TC', sans-serif;
-  background: var(--bg-dark);
-  color: var(--text-primary);
-  min-height: 100vh;
   overflow-x: hidden;
+  min-height: 100vh;
+}
+/* Noise texture */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.35;
 }
 
 /* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg-dark); }
-::-webkit-scrollbar-thumb { background: var(--tra-blue-light); border-radius: 2px; }
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--cream); }
+::-webkit-scrollbar-thumb { background:var(--brown-light);border-radius:3px; }
 
 /* ── APP SHELL ── */
-#app {
-  max-width: 420px;
-  margin: 0 auto;
-  min-height: 100vh;
-  background: var(--bg-dark);
-  position: relative;
-  box-shadow: 0 0 60px rgba(0,61,130,0.3);
+#app { max-width:430px;margin:0 auto;min-height:100vh;background:var(--cream);position:relative;box-shadow:0 0 60px rgba(59,35,20,0.15); }
+
+/* ── TRACK DIVIDER ── */
+.track {
+  width:100%;height:24px;
+  background:
+    repeating-linear-gradient(90deg, var(--brown-mid) 0,var(--brown-mid) 32px,transparent 32px,transparent 48px),
+    linear-gradient(var(--track-gray) 0,var(--track-gray) 0) 0 7px/100% 3px no-repeat,
+    linear-gradient(var(--track-gray) 0,var(--track-gray) 0) 0 16px/100% 3px no-repeat;
+  opacity:0.5;
 }
 
-/* ── TOP BAR ── */
+/* ── TOPBAR ── */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(10,15,30,0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position:sticky;top:0;z-index:100;
+  background:rgba(253,246,227,0.96);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--border-warm);
+  padding:11px 18px;
+  display:flex;align-items:center;justify-content:space-between;
 }
+.topbar-brand { display:flex;align-items:baseline;gap:6px; }
 .topbar-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: 0.05em;
+  font-family:'Noto Serif TC',serif;
+  font-size:16px;font-weight:900;color:var(--brown-dark);
+  letter-spacing:0.03em;
 }
 .topbar-sub {
-  font-size: 10px;
-  color: var(--tra-blue-light);
-  letter-spacing: 0.1em;
+  font-size:10px;color:var(--orange);font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
 }
-.topbar-user {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+.topbar-right { display:flex;align-items:center;gap:8px; }
+.login-pill {
+  padding:6px 14px;border-radius:999px;
+  border:1.5px solid var(--brown-light);
+  background:transparent;color:var(--brown-mid);
+  font-size:12px;font-weight:700;cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+  transition:all 0.2s;
 }
-.avatar {
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--tra-blue), var(--sea-line));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 700;
-  border: 2px solid var(--tra-blue-light);
+.login-pill:hover { background:var(--brown-dark);color:var(--cream); }
+.avatar-pill {
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;color:white;
+  border:2px solid var(--orange-light);cursor:pointer;
+  box-shadow:0 2px 8px rgba(232,98,42,0.3);
 }
-.login-btn {
-  font-size: 12px;
-  padding: 5px 12px;
-  border: 1px solid var(--tra-blue-light);
-  border-radius: 20px;
-  color: var(--tra-blue-light);
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.login-btn:hover { background: var(--tra-blue-light); color: white; }
 
 /* ── PAGES ── */
-.page { display: none; animation: fadeUp 0.3s ease; }
-.page.active { display: block; }
+.page { display:none; }
+.page.active { display:block;animation:fadeUp 0.28s ease; }
 @keyframes fadeUp {
-  from { opacity:0; transform:translateY(12px); }
-  to { opacity:1; transform:translateY(0); }
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
 }
+.page-content { padding-bottom:76px; }
 
 /* ── BOTTOM NAV ── */
 .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 420px;
-  background: rgba(10,15,30,0.97);
-  backdrop-filter: blur(16px);
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 8px 4px 12px;
-  z-index: 99;
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:rgba(253,246,227,0.97);
+  backdrop-filter:blur(14px);
+  border-top:2px solid var(--border-warm);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:6px 4px 10px;z-index:99;
 }
 .nav-item {
-  display: flex; flex-direction: column;
-  align-items: center; gap: 3px;
-  cursor: pointer; padding: 6px 4px;
-  border-radius: var(--radius-sm);
-  transition: all 0.2s;
-  border: none; background: none;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  cursor:pointer;padding:6px 4px;border-radius:10px;
+  transition:all 0.18s;border:none;background:none;
 }
-.nav-item:hover { background: rgba(255,255,255,0.05); }
-.nav-item.active .nav-icon { color: var(--accent-gold); }
-.nav-item.active .nav-label { color: var(--accent-gold); }
-.nav-icon { font-size: 20px; color: var(--text-muted); transition: all 0.2s; }
-.nav-label { font-size: 10px; color: var(--text-muted); font-weight: 500; transition: all 0.2s; }
-
-.page-content { padding-bottom: 80px; }
+.nav-item:hover { background:rgba(232,98,42,0.08); }
+.nav-item.active .nav-icon { filter:none;opacity:1; }
+.nav-item.active .nav-label { color:var(--orange);font-weight:700; }
+.nav-icon { font-size:21px;opacity:0.45;transition:all 0.18s; }
+.nav-label { font-size:10px;color:var(--brown-mid);font-weight:500;transition:all 0.18s; }
+.nav-item.active .nav-icon { opacity:1; }
 
 /* ── HERO ── */
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding: 32px 20px 28px;
-  background: linear-gradient(160deg, #001640 0%, #003d82 50%, #001a40 100%);
+  position:relative;overflow:hidden;
+  padding:36px 22px 28px;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 15%, rgba(232,98,42,0.18) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 60% at 15% 85%, rgba(74,124,89,0.15) 0%,transparent 60%),
+    linear-gradient(160deg,var(--warm-white) 0%,#F5E6C5 100%);
 }
 .hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: 
-    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(77,166,200,0.15) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(240,165,0,0.08) 0%, transparent 60%);
+  content:'';position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  border:2.5px dashed rgba(196,137,90,0.22);
+  top:-220px;right:-180px;
+  animation:slowSpin 70s linear infinite;
 }
-.hero-rail {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 3px;
-  background: repeating-linear-gradient(90deg, var(--accent-gold) 0, var(--accent-gold) 20px, transparent 20px, transparent 30px);
-  opacity: 0.4;
-}
-.hero-eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--sea-line);
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  font-family: 'Space Mono', monospace;
+@keyframes slowSpin { to{transform:rotate(360deg)} }
+.hero-stamp {
+  display:inline-block;
+  background:var(--orange);color:white;
+  font-size:10px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;
+  padding:5px 16px;border-radius:999px;
+  margin-bottom:16px;
+  box-shadow:0 3px 10px rgba(232,98,42,0.35);
 }
 .hero-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 28px;
-  font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 6px;
-  position: relative;
+  font-family:'Noto Serif TC',serif;
+  font-size:32px;font-weight:900;line-height:1.15;
+  color:var(--brown-dark);margin-bottom:8px;
 }
-.hero-title span { color: var(--accent-gold); }
+.hero-title .hl {
+  color:var(--orange);position:relative;display:inline-block;
+}
+.hero-title .hl::after {
+  content:'';position:absolute;bottom:2px;left:0;width:100%;height:5px;
+  background:var(--orange-light);opacity:0.35;border-radius:3px;
+}
 .hero-sub {
-  font-size: 13px;
-  color: rgba(240,244,255,0.7);
-  margin-bottom: 20px;
-  line-height: 1.6;
+  font-size:13px;color:var(--brown-mid);
+  margin-bottom:22px;line-height:1.7;font-weight:500;
 }
-.hero-ctas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.hero-ctas { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.btn-warm {
+  padding:12px 16px;border-radius:999px;
+  background:var(--orange);color:white;border:none;
+  font-size:13px;font-weight:700;cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+  box-shadow:0 5px 18px rgba(232,98,42,0.38);
+  transition:all 0.2s;
 }
-.btn-primary {
-  padding: 12px 16px;
-  background: var(--accent-gold);
-  color: var(--bg-dark);
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Noto Sans TC', sans-serif;
+.btn-warm:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,98,42,0.45); }
+.btn-outline {
+  padding:12px 16px;border-radius:999px;
+  background:white;color:var(--brown-dark);
+  border:1.5px solid var(--border-warm);
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+  box-shadow:0 3px 10px rgba(59,35,20,0.1);
+  transition:all 0.2s;
 }
-.btn-primary:hover { background: #ffc933; transform: translateY(-1px); }
-.btn-secondary {
-  padding: 12px 16px;
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Noto Sans TC', sans-serif;
-}
-.btn-secondary:hover { background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+.btn-outline:hover { transform:translateY(-2px);border-color:var(--brown-light); }
 
-/* ── STEPS BAR ── */
-.steps-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  margin: 0;
+/* ── STEPS ── */
+.steps-strip {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--border-warm);
+  border-bottom:1px solid var(--border-warm);
+  background:var(--paper);
 }
-.step-item {
-  background: var(--bg-card);
-  padding: 14px 12px;
-  text-align: center;
-}
-.step-num {
-  font-family: 'Space Mono', monospace;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--tra-blue-light);
-  display: block;
-}
-.step-text { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
-.step-arrow {
-  position: absolute;
-  right: -1px; top: 50%;
-  transform: translateY(-50%);
-  color: var(--accent-gold);
-  font-size: 10px;
-}
+.step { padding:14px 10px;text-align:center;border-right:1px solid var(--border-warm); }
+.step:last-child { border-right:none; }
+.step-emoji { font-size:22px;display:block;margin-bottom:4px; }
+.step-text { font-size:11px;color:var(--brown-mid);font-weight:500;line-height:1.4; }
 
 /* ── SECTION ── */
-.section { padding: 20px; }
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
+.section { padding:20px 18px; }
+.sec-label {
+  font-size:10px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:4px;
 }
-.section-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-primary);
+.sec-title {
+  font-family:'Noto Serif TC',serif;font-size:17px;font-weight:900;
+  color:var(--brown-dark);margin-bottom:12px;
 }
-.section-more {
-  font-size: 12px;
-  color: var(--sea-line);
-  cursor: pointer;
-  background: none;
-  border: none;
+.sec-more {
+  font-size:12px;color:var(--teal);font-weight:600;cursor:pointer;
+  background:none;border:none;font-family:'Noto Sans TC',sans-serif;
 }
 
 /* ── STATION CARD ── */
-.station-today {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 12px;
+.station-card {
+  background:white;border:1.5px solid var(--border-warm);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-warm);margin-bottom:14px;
 }
-.station-today-header {
-  background: linear-gradient(135deg, var(--tra-blue-dark), var(--tra-blue));
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.station-card-head {
+  padding:15px 16px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(130deg, #F5E6C8, #EDD9A3);
+  border-bottom:1px solid var(--border-warm);
 }
-.station-badge {
-  width: 48px; height: 48px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.1);
-  border: 2px solid rgba(255,255,255,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
+.station-icon-box {
+  width:50px;height:50px;border-radius:14px;
+  background:white;border:1.5px solid rgba(196,137,90,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  box-shadow:0 2px 8px rgba(59,35,20,0.1);
 }
-.station-info h3 {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 17px;
-  font-weight: 700;
+.station-card-name {
+  font-family:'Noto Serif TC',serif;font-size:18px;font-weight:900;
+  color:var(--brown-dark);
 }
-.station-info p {
-  font-size: 11px;
-  color: rgba(255,255,255,0.6);
-  margin-top: 2px;
+.station-card-meta { font-size:11px;color:var(--brown-mid);margin-top:2px; }
+.line-tag {
+  padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;
+  background:rgba(46,109,181,0.12);color:var(--tra-blue-light);
+  border:1px solid rgba(46,109,181,0.2);
+  margin-left:auto;flex-shrink:0;
 }
-.station-today-body {
-  padding: 14px 16px;
+.station-card-body { padding:14px 16px; }
+
+/* ── SHOP MINI ── */
+.shop-row {
+  display:flex;align-items:center;gap:10px;
+  padding:9px 11px;background:var(--warm-white);
+  border-radius:10px;border:1px solid var(--border-warm);
+  margin-bottom:8px;
 }
-.shop-list-mini {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
+.shop-row:last-child { margin-bottom:0; }
+.shop-emoji { font-size:20px; }
+.shop-name { flex:1;font-size:13px;font-weight:500;color:var(--brown-dark); }
+.discount-badge {
+  padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(232,98,42,0.1);color:var(--orange);
+  border:1px solid rgba(232,98,42,0.2);
 }
-.shop-mini-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  background: rgba(255,255,255,0.03);
-  border-radius: 8px;
-  border: 1px solid var(--border);
+.verify-cta {
+  display:block;width:100%;margin-top:12px;
+  padding:12px;border-radius:999px;
+  background:linear-gradient(90deg,var(--tra-blue),var(--sea-line));
+  color:white;border:none;
+  font-size:13px;font-weight:700;cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;letter-spacing:0.05em;
+  box-shadow:0 4px 14px rgba(26,74,138,0.28);
+  transition:all 0.2s;
 }
-.shop-mini-icon { font-size: 18px; }
-.shop-mini-name { font-size: 13px; flex: 1; }
-.shop-mini-tag {
-  font-size: 10px;
-  padding: 3px 8px;
-  background: rgba(240,165,0,0.15);
-  color: var(--accent-gold);
-  border-radius: 20px;
-  font-weight: 600;
-}
-.verify-btn {
-  width: 100%;
-  padding: 13px;
-  background: linear-gradient(90deg, var(--tra-blue), var(--sea-line));
-  color: white;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Noto Sans TC', sans-serif;
-  letter-spacing: 0.05em;
-}
-.verify-btn:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,91,181,0.4); }
+.verify-cta:hover { opacity:0.9;transform:translateY(-1px); }
 
 /* ── TASK CARD ── */
-.task-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  transition: all 0.2s;
+.task-item {
+  display:flex;align-items:center;gap:11px;
+  padding:12px 14px;background:white;
+  border:1.5px solid var(--border-warm);border-radius:var(--radius-sm);
+  margin-bottom:9px;cursor:pointer;
+  transition:all 0.18s;box-shadow:0 2px 8px rgba(59,35,20,0.07);
 }
-.task-card:hover { border-color: var(--tra-blue-light); transform: translateX(2px); }
-.task-icon {
-  width: 40px; height: 40px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
+.task-item:hover { border-color:var(--orange-light);transform:translateX(3px); }
+.task-icon-box {
+  width:40px;height:40px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
 }
-.task-icon.blue { background: rgba(0,91,181,0.2); }
-.task-icon.gold { background: rgba(240,165,0,0.15); }
-.task-icon.green { background: rgba(42,157,92,0.2); }
-.task-body { flex: 1; }
-.task-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-.task-progress-bar {
-  height: 4px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.task-progress-fill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width 0.5s ease;
-}
+.ti-orange { background:rgba(232,98,42,0.1); }
+.ti-green  { background:rgba(74,124,89,0.1); }
+.ti-teal   { background:rgba(46,125,123,0.1); }
+.ti-gold   { background:rgba(212,160,23,0.1); }
+.task-body { flex:1;min-width:0; }
+.task-name { font-size:13px;font-weight:600;color:var(--brown-dark);margin-bottom:5px; }
+.task-bar { height:4px;background:rgba(59,35,20,0.1);border-radius:2px;overflow:hidden; }
+.task-fill { height:100%;border-radius:2px;transition:width 0.5s ease; }
 .task-pts {
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  color: var(--accent-gold);
-  font-weight: 700;
-  flex-shrink: 0;
+  font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+  color:var(--gold);flex-shrink:0;
+}
+
+/* ── ACTIVITY ── */
+.activity-row {
+  display:flex;align-items:center;gap:10px;
+  padding:10px 18px;border-bottom:1px solid rgba(196,137,90,0.15);
+}
+.act-dot { width:7px;height:7px;border-radius:50%;flex-shrink:0; }
+.act-text { flex:1;font-size:12px;color:var(--brown-mid);line-height:1.4; }
+.act-text strong { color:var(--brown-dark);font-weight:600; }
+.act-time { font-size:10px;color:var(--track-gray);font-family:'Space Mono',monospace; }
+.act-val { font-family:'Space Mono',monospace;font-size:12px;font-weight:700;flex-shrink:0; }
+
+/* ── TRAIN INFO (replaces 參與格) ── */
+.train-board {
+  background:var(--brown-dark);color:var(--cream);
+  margin:0 18px 14px;border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-warm);
+}
+.train-board-header {
+  padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.train-board-title { font-size:13px;font-weight:700;opacity:0.7;letter-spacing:0.05em; }
+.live-dot {
+  width:7px;height:7px;border-radius:50%;background:#4ADE80;
+  box-shadow:0 0 8px rgba(74,222,128,0.6);
+  animation:pulseDot 1.8s infinite;
+}
+@keyframes pulseDot {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.6;transform:scale(1.3)}
+}
+.train-row {
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.train-row:last-child { border-bottom:none; }
+.train-num {
+  font-family:'Space Mono',monospace;font-size:14px;font-weight:700;
+  color:var(--orange-light);min-width:50px;
+}
+.train-info { flex:1; }
+.train-route { font-size:12px;font-weight:600;color:var(--cream); }
+.train-stops { font-size:10px;color:rgba(255,255,255,0.45);margin-top:1px; }
+.train-status {
+  padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;
+}
+.status-on-time { background:rgba(74,222,128,0.15);color:#4ADE80; }
+.status-delay   { background:rgba(255,100,80,0.15);color:#FF6450; }
+.status-arriving{ background:rgba(212,160,23,0.15);color:var(--gold); }
+.train-time {
+  font-family:'Space Mono',monospace;font-size:13px;font-weight:700;
+  color:var(--cream);min-width:40px;text-align:right;
 }
 
 /* ── MAP PAGE ── */
-.map-controls {
-  padding: 16px 20px 0;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
+.map-filter-row {
+  padding:14px 18px 0;display:flex;gap:7px;
+  overflow-x:auto;scrollbar-width:none;
 }
-.map-controls::-webkit-scrollbar { display: none; }
-.filter-chip {
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-secondary);
-  transition: all 0.2s;
-  font-family: 'Noto Sans TC', sans-serif;
+.map-filter-row::-webkit-scrollbar { display:none; }
+.filter-pill {
+  padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;
+  white-space:nowrap;cursor:pointer;
+  border:1.5px solid var(--border-warm);
+  background:white;color:var(--brown-mid);
+  font-family:'Noto Sans TC',sans-serif;transition:all 0.18s;
 }
-.filter-chip.active, .filter-chip:hover {
-  background: var(--tra-blue);
-  border-color: var(--tra-blue-light);
-  color: white;
+.filter-pill.active,.filter-pill:hover {
+  background:var(--brown-dark);color:var(--cream);
+  border-color:var(--brown-dark);
 }
+.railway-section { padding:18px; }
+.line-heading {
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:12px;
+}
+.line-color-dot { width:11px;height:11px;border-radius:50%;flex-shrink:0; }
+.line-heading-name { font-size:13px;font-weight:700; }
+.line-heading-sub { font-size:10px;color:var(--brown-mid); }
+.stations-scroll {
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;scrollbar-width:none;padding-bottom:6px;
+}
+.stations-scroll::-webkit-scrollbar { display:none; }
+.stn-node { display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex-shrink:0; }
+.stn-circle {
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;border:2px solid;
+  transition:all 0.18s;position:relative;
+}
+.stn-circle:hover { transform:scale(1.1); }
+.stn-unlocked { background:var(--tra-blue);border-color:var(--tra-blue-light);color:white; }
+.stn-locked { background:white;border-color:rgba(196,137,90,0.4);color:var(--brown-light); }
+.stn-current {
+  background:var(--orange);border-color:var(--orange-light);color:white;
+  box-shadow:0 0 12px rgba(232,98,42,0.45);
+}
+.stn-dot {
+  position:absolute;top:-2px;right:-2px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green);border:1.5px solid var(--cream);
+}
+.stn-label { font-size:9px;color:var(--brown-mid);white-space:nowrap;text-align:center;max-width:42px; }
+.stn-connector { width:20px;height:2px;flex-shrink:0; }
+.route-challenge {
+  background:white;border:1.5px dashed var(--border-warm);
+  border-radius:var(--radius);padding:14px 16px;
+  margin:8px 18px 0;box-shadow:0 2px 8px rgba(59,35,20,0.07);
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+}
+.route-challenge:hover { border-color:var(--orange-light); }
 
-/* ── RAILWAY MAP ── */
-.railway-map {
-  padding: 20px;
-  position: relative;
+/* ── CATALOG / ZUKAN ── */
+.zukan-header {
+  background:linear-gradient(150deg,var(--brown-dark) 0%,#5C3620 100%);
+  color:var(--cream);padding:24px 18px 18px;position:relative;overflow:hidden;
 }
-.line-section { margin-bottom: 24px; }
-.line-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+.zukan-header::before {
+  content:'📖';font-size:90px;position:absolute;right:-10px;top:-10px;opacity:0.08;
 }
-.line-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
+.zukan-header-title {
+  font-family:'Noto Serif TC',serif;font-size:22px;font-weight:900;margin-bottom:6px;
 }
-.stations-row {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 4px;
+.zukan-header-sub { font-size:12px;opacity:0.6;margin-bottom:14px; }
+.zukan-progress-bar-wrap {
+  background:rgba(255,255,255,0.15);border-radius:999px;height:7px;overflow:hidden;
 }
-.stations-row::-webkit-scrollbar { display: none; }
-.station-node {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  flex-shrink: 0;
+.zukan-progress-fill {
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--orange-light),var(--gold));
+  transition:width 0.5s ease;
 }
-.station-circle {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  border: 2px solid;
-  transition: all 0.2s;
-  position: relative;
+.zukan-count { font-size:11px;opacity:0.65;margin-top:6px; }
+.zukan-filter-row {
+  padding:14px 18px 0;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
 }
-.station-circle:hover { transform: scale(1.1); }
-.station-circle.unlocked {
-  background: var(--tra-blue);
-  border-color: var(--sea-line);
-  color: white;
+.zukan-filter-row::-webkit-scrollbar { display:none; }
+.zukan-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  padding:14px 18px;
 }
-.station-circle.locked {
-  background: transparent;
-  border-color: var(--text-muted);
-  color: var(--text-muted);
+.zukan-card {
+  border-radius:14px;overflow:hidden;cursor:pointer;
+  border:1.5px solid var(--border-warm);
+  background:white;
+  box-shadow:0 2px 8px rgba(59,35,20,0.08);
+  transition:all 0.2s;position:relative;
 }
-.station-circle.current {
-  background: var(--accent-gold);
-  border-color: #ffc933;
-  color: var(--bg-dark);
-  box-shadow: 0 0 12px rgba(240,165,0,0.5);
+.zukan-card:hover:not(.locked) { transform:translateY(-3px);box-shadow:0 6px 18px rgba(59,35,20,0.15); }
+.zukan-card.locked { opacity:0.55;cursor:default; }
+.zukan-card-art {
+  height:72px;display:flex;align-items:center;justify-content:center;font-size:28px;
 }
-.station-circle .unlock-dot {
-  position: absolute;
-  top: -2px; right: -2px;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--accent-green);
-  border: 1px solid var(--bg-dark);
+.zukan-card-body { padding:7px 8px 9px; }
+.zukan-card-name {
+  font-size:12px;font-weight:700;color:var(--brown-dark);
+  margin-bottom:3px;text-align:center;
 }
-.station-name-small {
-  font-size: 9px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  text-align: center;
-  max-width: 40px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.zukan-card-tier {
+  font-size:9px;font-weight:700;text-align:center;
+  padding:2px 6px;border-radius:999px;
+  display:inline-block;
 }
-.line-connector {
-  width: 20px; height: 2px;
-  flex-shrink: 0;
+.zukan-card-date { font-size:9px;color:var(--track-gray);text-align:center;margin-top:2px; }
+.zukan-card-body-inner { text-align:center; }
+.tier-zhaohu { background:rgba(192,57,43,0.1);color:var(--red); }
+.tier-jianyi { background:rgba(74,124,89,0.1);color:var(--green); }
+.tier-2     { background:rgba(46,125,123,0.1);color:var(--teal); }
+.tier-haohu { background:rgba(212,160,23,0.1);color:var(--gold); }
+.zukan-lock-overlay {
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(253,246,227,0.6);font-size:22px;
 }
-
-/* ── CATALOG PAGE ── */
-.catalog-hero {
-  height: 200px;
-  background: linear-gradient(160deg, #001a3d 0%, #003d82 60%, #004d6b 100%);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  padding: 20px;
-}
-.catalog-hero::before {
-  content: '🚂';
-  position: absolute;
-  font-size: 120px;
-  right: -10px;
-  top: 10px;
-  opacity: 0.12;
-  filter: grayscale(0.3);
-}
-.catalog-station-info { position: relative; }
-.catalog-station-name {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 26px;
-  font-weight: 900;
-  line-height: 1.1;
-}
-.catalog-station-meta {
-  font-size: 11px;
-  color: rgba(255,255,255,0.6);
-  margin-top: 4px;
-  display: flex;
-  gap: 12px;
-}
-.unlock-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  background: rgba(42,157,92,0.2);
-  border: 1px solid rgba(42,157,92,0.4);
-  border-radius: 20px;
-  font-size: 11px;
-  color: #5ce89b;
-  margin-top: 6px;
-}
-.catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 20px;
-}
-.catalog-card {
-  aspect-ratio: 1;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-.catalog-card.unlocked {
-  background: linear-gradient(135deg, var(--tra-blue-dark), var(--tra-blue));
-}
-.catalog-card.locked {
-  background: var(--bg-card);
-  opacity: 0.5;
-}
-.catalog-card:hover { transform: scale(1.04); }
-.catalog-card-icon { font-size: 28px; }
-.catalog-card-name { font-size: 10px; font-weight: 600; text-align: center; }
-.catalog-card-date { font-size: 9px; color: rgba(255,255,255,0.5); }
-.catalog-card .lock-overlay {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  background: rgba(0,0,0,0.3);
-}
-
-/* ── STATION DETAIL MODAL ── */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 200;
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-}
-.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.modal-sheet {
-  width: 100%;
-  max-width: 420px;
-  background: var(--bg-card2);
-  border-radius: 24px 24px 0 0;
-  max-height: 85vh;
-  overflow-y: auto;
-  animation: slideUp 0.3s ease;
-}
-@keyframes slideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-.modal-handle {
-  width: 40px; height: 4px;
-  background: rgba(255,255,255,0.2);
-  border-radius: 2px;
-  margin: 12px auto 0;
-}
-.modal-content { padding: 16px 20px 32px; }
-.modal-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 20px;
-  font-weight: 900;
-  margin-bottom: 4px;
-}
-.modal-sub { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
-.modal-section-title {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--sea-line);
-  text-transform: uppercase;
-  margin: 16px 0 8px;
-}
-.story-text {
-  font-size: 13px;
-  line-height: 1.8;
-  color: rgba(240,244,255,0.8);
-  padding: 12px;
-  background: rgba(255,255,255,0.03);
-  border-radius: 8px;
-  border-left: 3px solid var(--tra-blue-light);
-}
+.zukan-new { position:absolute;top:6px;right:6px;background:var(--orange);color:white;font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px; }
 
 /* ── SCORE PAGE ── */
 .score-hero {
-  background: linear-gradient(135deg, #001640, #003d82);
-  padding: 24px 20px 20px;
-  position: relative;
-  overflow: hidden;
+  background:linear-gradient(150deg,var(--brown-dark) 0%,#5C3620 60%,#3B2314 100%);
+  padding:26px 18px 20px;color:var(--cream);position:relative;overflow:hidden;
 }
 .score-hero::after {
-  content: '';
-  position: absolute;
-  bottom: -30px; right: -30px;
-  width: 120px; height: 120px;
-  border-radius: 50%;
-  background: rgba(240,165,0,0.1);
+  content:'🏆';font-size:100px;position:absolute;right:-15px;bottom:-10px;opacity:0.07;
 }
-.score-main {
-  font-family: 'Space Mono', monospace;
-  font-size: 48px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  line-height: 1;
+.score-label { font-size:10px;opacity:0.55;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px; }
+.score-big {
+  font-family:'Space Mono',monospace;font-size:50px;font-weight:700;
+  color:var(--gold);line-height:1;
 }
-.score-label {
-  font-size: 11px;
-  color: rgba(255,255,255,0.5);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
+.score-rank-line { font-size:12px;opacity:0.7;margin-top:6px; }
+.score-rank-line strong { color:var(--orange-light); }
 .score-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 16px;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:14px 18px;
 }
 .score-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 14px;
+  background:white;border:1.5px solid var(--border-warm);
+  border-radius:var(--radius-sm);padding:14px;
+  box-shadow:0 2px 8px rgba(59,35,20,0.07);
 }
-.score-card-value {
-  font-family: 'Space Mono', monospace;
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 4px;
+.sc-val {
+  font-family:'Space Mono',monospace;font-size:22px;font-weight:700;
+  margin-bottom:3px;
 }
-.score-card-label { font-size: 11px; color: var(--text-secondary); }
-.score-card-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
-.score-card.gold .score-card-value { color: var(--accent-gold); }
-.score-card.green .score-card-value { color: var(--accent-green); }
-.score-card.blue .score-card-value { color: var(--sea-line); }
-
-/* ── LEADERBOARD ── */
-.leaderboard-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0 16px 16px;
-  background: var(--bg-card);
-  border-radius: var(--radius-sm);
-  padding: 3px;
-  gap: 2px;
+.sc-label { font-size:11px;color:var(--brown-mid); }
+.sc-sub { font-size:10px;color:var(--track-gray);margin-top:2px; }
+.sc-orange { color:var(--orange); }
+.sc-green  { color:var(--green); }
+.sc-teal   { color:var(--teal); }
+.sc-gold   { color:var(--gold); }
+.points-explainer {
+  margin:0 18px 12px;padding:11px 14px;
+  background:rgba(59,35,20,0.04);border:1px solid var(--border-warm);
+  border-radius:var(--radius-sm);font-size:11px;color:var(--brown-mid);line-height:1.8;
+}
+.lb-tabs {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin:0 18px 12px;background:var(--paper);
+  border-radius:var(--radius-sm);padding:3px;gap:2px;
+  border:1px solid var(--border-warm);
 }
 .lb-tab {
-  padding: 8px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  color: var(--text-secondary);
-  transition: all 0.2s;
-  border: none;
-  background: none;
-  font-family: 'Noto Sans TC', sans-serif;
+  padding:8px;border-radius:10px;font-size:11px;font-weight:600;
+  text-align:center;cursor:pointer;color:var(--brown-mid);
+  border:none;background:none;font-family:'Noto Sans TC',sans-serif;transition:all 0.18s;
 }
-.lb-tab.active { background: var(--tra-blue); color: white; }
+.lb-tab.active { background:var(--brown-dark);color:var(--cream); }
 .lb-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--border);
-  transition: background 0.15s;
+  display:flex;align-items:center;gap:11px;
+  padding:11px 18px;border-bottom:1px solid rgba(196,137,90,0.15);
 }
-.lb-item:hover { background: rgba(255,255,255,0.02); }
-.lb-item.me { background: rgba(0,61,130,0.2); border-left: 3px solid var(--tra-blue-light); }
+.lb-item:hover { background:rgba(232,98,42,0.03); }
+.lb-item.me-row { background:rgba(232,98,42,0.05);border-left:3px solid var(--orange); }
 .lb-rank {
-  font-family: 'Space Mono', monospace;
-  font-size: 14px;
-  font-weight: 700;
-  width: 28px;
-  text-align: center;
+  font-family:'Space Mono',monospace;font-size:14px;font-weight:700;
+  width:26px;text-align:center;color:var(--brown-mid);
 }
-.lb-rank.top1 { color: #ffd700; }
-.lb-rank.top2 { color: #c0c0c0; }
-.lb-rank.top3 { color: #cd7f32; }
-.lb-avatar {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-  flex-shrink: 0;
+.rank-1 { color:#C9A227; } .rank-2 { color:#7B8D9E; } .rank-3 { color:#B87333; }
+.lb-av {
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
 }
-.lb-name { flex: 1; font-size: 13px; font-weight: 500; }
-.lb-stations { font-size: 11px; color: var(--text-muted); }
+.lb-name-wrap { flex:1; }
+.lb-name { font-size:13px;font-weight:600;color:var(--brown-dark); }
+.lb-stns { font-size:10px;color:var(--brown-mid); }
 .lb-score {
-  font-family: 'Space Mono', monospace;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent-gold);
+  font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--gold);
 }
 
 /* ── POS PAGE ── */
-.pos-header {
-  background: linear-gradient(135deg, #001a0a, #002a14);
-  padding: 20px;
-  border-bottom: 2px solid var(--accent-green);
+.pos-topbar {
+  background:linear-gradient(130deg,#1A3A18,#2E6B28);
+  padding:18px 18px 14px;
+  border-bottom:2px solid rgba(74,124,89,0.4);
 }
-.pos-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent-green);
+.pos-topbar-title { font-family:'Noto Serif TC',serif;font-size:18px;font-weight:900;color:var(--green-light); }
+.pos-merchant-name { font-size:11px;opacity:0.6;color:white;margin-top:2px; }
+.pos-scan-area {
+  margin:18px;height:170px;
+  border:2px dashed rgba(74,124,89,0.4);border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:rgba(74,124,89,0.04);cursor:pointer;position:relative;overflow:hidden;
+  transition:all 0.2s;
 }
-.pos-merchant { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
-.pos-scan-zone {
-  margin: 20px;
-  height: 180px;
-  border: 2px dashed rgba(42,157,92,0.4);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: rgba(42,157,92,0.04);
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-  overflow: hidden;
+.pos-scan-area:hover { border-color:var(--green);background:rgba(74,124,89,0.08); }
+.pos-corner { position:absolute;width:18px;height:18px;border-color:var(--green);border-style:solid; }
+.pos-corner.tl { top:8px;left:8px;border-width:2px 0 0 2px; }
+.pos-corner.tr { top:8px;right:8px;border-width:2px 2px 0 0; }
+.pos-corner.bl { bottom:8px;left:8px;border-width:0 0 2px 2px; }
+.pos-corner.br { bottom:8px;right:8px;border-width:0 2px 2px 0; }
+.pos-scan-icon { font-size:38px; }
+.pos-scan-hint { font-size:13px;color:var(--brown-mid);font-weight:500; }
+.pos-scan-sub { font-size:10px;color:var(--track-gray); }
+.pos-verified-bar {
+  margin:0 18px;padding:12px 14px;
+  background:rgba(74,124,89,0.08);border:1.5px solid rgba(74,124,89,0.3);
+  border-radius:var(--radius-sm);display:none;
 }
-.pos-scan-zone:hover { border-color: var(--accent-green); background: rgba(42,157,92,0.08); }
-.scan-corner {
-  position: absolute;
-  width: 20px; height: 20px;
-  border-color: var(--accent-green);
-  border-style: solid;
-}
-.scan-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
-.scan-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
-.scan-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
-.scan-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
-.scan-icon { font-size: 40px; }
-.scan-text { font-size: 13px; color: var(--text-secondary); }
-.pos-input-section { padding: 0 20px; }
-.pos-input-label {
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-  font-weight: 500;
-}
+.pos-amount-wrap { padding:0 18px;margin-top:14px; }
+.pos-amount-label { font-size:12px;color:var(--brown-mid);font-weight:600;margin-bottom:6px; }
 .pos-amount-input {
-  width: 100%;
-  padding: 14px 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-size: 22px;
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  text-align: center;
-  outline: none;
-  transition: border-color 0.2s;
-  margin-bottom: 14px;
+  width:100%;padding:14px 16px;
+  background:white;border:1.5px solid var(--border-warm);
+  border-radius:var(--radius-sm);
+  font-size:24px;font-family:'Space Mono',monospace;font-weight:700;
+  text-align:center;outline:none;color:var(--brown-dark);
+  transition:border-color 0.2s;
 }
-.pos-amount-input:focus { border-color: var(--accent-green); }
-.pos-quote-result {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin: 0 20px 16px;
-  display: none;
+.pos-amount-input:focus { border-color:var(--green); }
+.pos-quote {
+  margin:12px 18px 0;background:white;
+  border:1.5px solid var(--border-warm);border-radius:var(--radius);
+  overflow:hidden;display:none;box-shadow:var(--shadow-warm);
 }
-.pos-quote-result.visible { display: block; }
-.pos-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
+.pos-quote-row {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 14px;border-bottom:1px solid rgba(196,137,90,0.1);font-size:13px;
 }
-.pos-row:last-child { border-bottom: none; }
-.pos-row.total { font-weight: 700; font-size: 16px; }
-.pos-row .amount-green { color: var(--accent-green); font-family: 'Space Mono', monospace; }
-.pos-row .amount-gold { color: var(--accent-gold); font-family: 'Space Mono', monospace; font-size: 20px; }
+.pos-quote-row:last-child { border-bottom:none; }
+.pos-quote-row.total { font-weight:700;font-size:16px; }
+.pq-label { color:var(--brown-mid); }
+.pq-green { font-family:'Space Mono',monospace;font-weight:700;color:var(--green); }
+.pq-red { font-family:'Space Mono',monospace;font-weight:700;color:var(--red); }
+.pq-gold { font-family:'Space Mono',monospace;font-weight:700;color:var(--orange);font-size:20px; }
 .pos-confirm-btn {
-  width: calc(100% - 40px);
-  margin: 0 20px 10px;
-  padding: 16px;
-  background: var(--accent-green);
-  color: white;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Noto Sans TC', sans-serif;
-  display: none;
+  display:none;width:calc(100% - 36px);margin:12px 18px 0;
+  padding:15px;background:var(--green);color:white;border:none;
+  border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+  box-shadow:0 5px 18px rgba(74,124,89,0.35);transition:all 0.2s;
 }
-.pos-confirm-btn.visible { display: block; }
-.pos-confirm-btn:hover { background: #34c872; transform: translateY(-1px); }
+.pos-confirm-btn:hover { background:#3A6B47;transform:translateY(-1px); }
 .pos-success {
-  margin: 20px;
-  background: rgba(42,157,92,0.1);
-  border: 1px solid rgba(42,157,92,0.3);
-  border-radius: var(--radius);
-  padding: 24px;
-  text-align: center;
-  display: none;
+  margin:16px 18px;background:rgba(74,124,89,0.07);
+  border:1.5px solid rgba(74,124,89,0.3);border-radius:var(--radius);
+  padding:22px;text-align:center;display:none;
 }
-.pos-success.visible { display: block; animation: fadeUp 0.3s ease; }
-.pos-success-icon { font-size: 48px; margin-bottom: 12px; }
+.pos-success-icon { font-size:46px;margin-bottom:10px; }
 .pos-success-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent-green);
-  margin-bottom: 6px;
+  font-family:'Noto Serif TC',serif;font-size:18px;font-weight:900;
+  color:var(--green);margin-bottom:6px;
 }
-.pos-tx-id {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: var(--text-muted);
-  padding: 6px 12px;
-  background: rgba(0,0,0,0.3);
-  border-radius: 6px;
-  margin: 8px auto;
-  display: inline-block;
+.pos-txid {
+  font-family:'Space Mono',monospace;font-size:11px;color:var(--track-gray);
+  padding:5px 12px;background:rgba(59,35,20,0.05);border-radius:7px;
+  margin:8px auto;display:inline-block;
 }
-.pos-settlement-note { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.pos-next-btn {
+  margin-top:14px;width:100%;padding:12px;border-radius:999px;
+  background:var(--brown-dark);color:var(--cream);border:none;
+  font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'Noto Sans TC',sans-serif;
+}
+.report-section { padding:18px; }
+.report-card {
+  background:white;border:1.5px solid var(--border-warm);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:12px;
+  box-shadow:var(--shadow-warm);
+}
+.report-card-head {
+  padding:11px 14px;border-bottom:1px solid var(--border-warm);
+  background:var(--paper);display:flex;justify-content:space-between;align-items:center;
+}
+.report-card-title { font-size:13px;font-weight:700;color:var(--brown-dark); }
+.badge-pending { padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(212,160,23,0.12);color:var(--gold); }
+.badge-paid    { padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(74,124,89,0.12);color:var(--green); }
+.rr { display:flex;justify-content:space-between;padding:9px 14px;font-size:12px;border-bottom:1px solid rgba(196,137,90,0.1); }
+.rr:last-child { border-bottom:none; }
+.rr-label { color:var(--brown-mid); }
+.rr-val { font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:var(--brown-dark); }
+.rr-val.green { color:var(--green); }
 
-/* ── MODALS ── */
-.verify-modal .modal-sheet { padding: 0; }
-.qr-display {
-  width: 160px; height: 160px;
-  background: white;
-  border-radius: 12px;
-  margin: 0 auto 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+/* ── MODAL ── */
+.modal-overlay {
+  position:fixed;inset:0;background:rgba(59,35,20,0.55);
+  z-index:200;display:none;align-items:flex-end;justify-content:center;
 }
-.qr-inner {
-  width: 140px; height: 140px;
-  background: repeating-linear-gradient(
-    0deg, #000 0, #000 8px, white 8px, white 16px
-  );
-  opacity: 0.85;
+.modal-overlay.open { display:flex;animation:fadein 0.2s; }
+@keyframes fadein { from{opacity:0} to{opacity:1} }
+.modal-sheet {
+  width:100%;max-width:430px;background:var(--warm-white);
+  border-radius:26px 26px 0 0;max-height:90vh;overflow-y:auto;
+  animation:slideup 0.3s cubic-bezier(0.34,1.1,0.64,1);
 }
-.qr-display::after {
-  content: '🎫';
-  position: absolute;
-  font-size: 36px;
-  background: white;
-  padding: 4px;
-  border-radius: 6px;
+@keyframes slideup { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal-handle { width:38px;height:4px;background:rgba(59,35,20,0.15);border-radius:2px;margin:12px auto 0; }
+.modal-inner { padding:16px 20px 32px; }
+.modal-title { font-family:'Noto Serif TC',serif;font-size:20px;font-weight:900;color:var(--brown-dark);margin-bottom:4px; }
+.modal-sub { font-size:12px;color:var(--brown-mid);margin-bottom:14px; }
+.modal-sec-label { font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);margin:14px 0 7px; }
+.story-box {
+  padding:12px 14px;background:rgba(59,35,20,0.04);
+  border-left:3px solid var(--orange-light);border-radius:0 8px 8px 0;
+  font-size:13px;line-height:1.8;color:var(--brown-mid);
 }
+.ticket-type-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px; }
+.ticket-type-btn {
+  padding:14px 10px;border:1.5px solid var(--border-warm);border-radius:var(--radius-sm);
+  background:white;color:var(--brown-dark);cursor:pointer;font-size:13px;
+  font-family:'Noto Sans TC',sans-serif;transition:all 0.18s;text-align:center;
+  box-shadow:0 2px 6px rgba(59,35,20,0.07);
+}
+.ticket-type-btn:hover { border-color:var(--orange);transform:translateY(-1px); }
+.qr-box {
+  width:160px;height:160px;background:white;border-radius:14px;
+  margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--border-warm);box-shadow:var(--shadow-warm);
+  position:relative;overflow:hidden;
+}
+.qr-grid {
+  width:140px;height:140px;
+  background:repeating-linear-gradient(0deg,#3B2314 0,#3B2314 7px,white 7px,white 14px);
+  opacity:0.8;
+}
+.qr-box::after { content:'🎫';position:absolute;font-size:34px;background:white;padding:4px;border-radius:7px; }
 .token-countdown {
-  font-family: 'Space Mono', monospace;
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  text-align: center;
-  margin-bottom: 6px;
+  font-family:'Space Mono',monospace;font-size:36px;font-weight:700;
+  color:var(--orange);text-align:center;margin-bottom:4px;
 }
-.token-label {
-  font-size: 11px;
-  text-align: center;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-}
-.token-info {
-  background: rgba(0,91,181,0.15);
-  border: 1px solid rgba(0,91,181,0.3);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  font-size: 12px;
-  color: var(--text-secondary);
-  text-align: center;
-  line-height: 1.6;
-  margin-bottom: 16px;
+.token-sublabel { font-size:11px;text-align:center;color:var(--brown-mid);margin-bottom:14px; }
+.token-info-box {
+  padding:11px 14px;background:rgba(26,74,138,0.06);
+  border:1px solid rgba(26,74,138,0.15);border-radius:var(--radius-sm);
+  font-size:12px;color:var(--brown-mid);text-align:center;line-height:1.7;margin-bottom:14px;
 }
 
 /* ── LOGIN MODAL ── */
-.login-form { padding: 20px; }
-.login-field {
-  margin-bottom: 14px;
-}
-.login-field label {
-  display: block;
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-  font-weight: 500;
-}
+.login-field { margin-bottom:13px; }
+.login-label { display:block;font-size:12px;font-weight:600;color:var(--brown-mid);margin-bottom:5px; }
 .login-input {
-  width: 100%;
-  padding: 12px 14px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-size: 14px;
-  font-family: 'Noto Sans TC', sans-serif;
-  outline: none;
-  transition: border-color 0.2s;
+  width:100%;padding:12px 14px;background:white;
+  border:1.5px solid var(--border-warm);border-radius:var(--radius-sm);
+  font-size:14px;font-family:'Noto Sans TC',sans-serif;color:var(--brown-dark);
+  outline:none;transition:border-color 0.18s;
 }
-.login-input:focus { border-color: var(--tra-blue-light); }
+.login-input:focus { border-color:var(--orange); }
 
-/* ── NOTIFICATION TOAST ── */
-.toast {
-  position: fixed;
-  top: 70px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-20px);
-  background: var(--bg-card2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px 20px;
-  font-size: 13px;
-  z-index: 300;
-  opacity: 0;
-  transition: all 0.3s;
-  white-space: nowrap;
-  max-width: 360px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: var(--shadow);
-}
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-.toast.success { border-color: rgba(42,157,92,0.5); }
-.toast.error { border-color: rgba(217,79,61,0.5); }
-.toast.info { border-color: rgba(77,166,200,0.5); }
-
-/* ── PROGRESS RING ── */
-.progress-ring { position: relative; width: 64px; height: 64px; }
-.progress-ring svg { transform: rotate(-90deg); }
-.progress-ring-text {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-}
-.progress-ring-num {
-  font-family: 'Space Mono', monospace;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-}
-.progress-ring-sub { font-size: 9px; color: var(--text-secondary); }
-
-/* ── ACTIVITY LOG ── */
-.activity-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--border);
-}
-.activity-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.activity-text { flex: 1; font-size: 12px; color: var(--text-secondary); }
-.activity-text strong { color: var(--text-primary); font-weight: 600; }
-.activity-time { font-size: 10px; color: var(--text-muted); font-family: 'Space Mono', monospace; }
-.activity-pts {
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* ── MODE SELECT PAGE ── */
-.mode-page { padding: 24px 20px; }
-.mode-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 22px;
-  font-weight: 900;
-  margin-bottom: 6px;
-}
-.mode-sub {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-  line-height: 1.6;
-}
+/* ── MODE PAGE ── */
+.mode-page { padding:22px 18px; }
+.mode-page-title { font-family:'Noto Serif TC',serif;font-size:22px;font-weight:900;color:var(--brown-dark);margin-bottom:5px; }
+.mode-page-sub { font-size:13px;color:var(--brown-mid);line-height:1.7;margin-bottom:22px; }
 .mode-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 14px;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-  overflow: hidden;
+  border-radius:var(--radius);padding:18px;margin-bottom:12px;cursor:pointer;
+  transition:all 0.2s;border:1.5px solid var(--border-warm);background:white;
+  box-shadow:var(--shadow-warm);
 }
-.mode-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-.mode-card.instant {
-  background: linear-gradient(135deg, rgba(240,165,0,0.08), rgba(240,165,0,0.02));
-  border-color: rgba(240,165,0,0.3);
-}
-.mode-card.game {
-  background: linear-gradient(135deg, rgba(0,91,181,0.12), rgba(77,166,200,0.04));
-  border-color: rgba(0,91,181,0.3);
-}
+.mode-card:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,35,20,0.14); }
 .mode-card-tag {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 10px;
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:0.05em;margin-bottom:9px;
 }
-.instant .mode-card-tag { background: rgba(240,165,0,0.2); color: var(--accent-gold); }
-.game .mode-card-tag { background: rgba(0,91,181,0.2); color: var(--sea-line); }
-.mode-card-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 6px;
+.mc-instant .mode-card-tag { background:rgba(232,98,42,0.1);color:var(--orange); }
+.mc-game .mode-card-tag    { background:rgba(26,74,138,0.1);color:var(--tra-blue); }
+.mode-card-title { font-family:'Noto Serif TC',serif;font-size:17px;font-weight:900;color:var(--brown-dark);margin-bottom:5px; }
+.mode-card-desc { font-size:12px;color:var(--brown-mid);line-height:1.7;margin-bottom:12px; }
+.mode-checklist { display:flex;flex-direction:column;gap:4px;margin-bottom:13px; }
+.mode-check { display:flex;align-items:center;gap:6px;font-size:12px;color:var(--brown-mid); }
+.mode-full-btn {
+  width:100%;padding:12px;border-radius:999px;border:none;
+  font-size:13px;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;
+  transition:all 0.2s;
 }
-.mode-card-desc {
-  font-size: 12px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 14px;
+.mc-instant .mode-full-btn { background:var(--orange);color:white;box-shadow:0 4px 14px rgba(232,98,42,0.3); }
+.mc-game .mode-full-btn    { background:var(--tra-blue);color:white;box-shadow:0 4px 14px rgba(26,74,138,0.25); }
+.compare-table {
+  background:white;border:1.5px solid var(--border-warm);border-radius:var(--radius);
+  overflow:hidden;margin-top:18px;box-shadow:var(--shadow-warm);
 }
-.mode-checklist {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-bottom: 16px;
-}
-.mode-check {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-.mode-check .check-icon { font-size: 14px; }
-.mode-btn-full {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Noto Sans TC', sans-serif;
-}
-.instant .mode-btn-full { background: var(--accent-gold); color: var(--bg-dark); }
-.game .mode-btn-full { background: var(--tra-blue-light); color: white; }
-.mode-compare-table {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-top: 20px;
-}
-.compare-row {
-  display: grid;
-  grid-template-columns: 1fr 80px 80px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-  align-items: center;
-}
-.compare-row:last-child { border-bottom: none; }
-.compare-row.header {
-  background: rgba(255,255,255,0.03);
-  font-weight: 700;
-  font-size: 11px;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.compare-val {
-  text-align: center;
-  font-size: 16px;
-}
+.compare-row { display:grid;grid-template-columns:1fr 72px 72px;padding:9px 14px;font-size:12px;border-bottom:1px solid rgba(196,137,90,0.12);align-items:center; }
+.compare-row:last-child { border-bottom:none; }
+.compare-row.hdr { background:var(--paper);font-weight:700;font-size:11px;color:var(--brown-mid);letter-spacing:0.05em;text-transform:uppercase; }
+.compare-val { text-align:center;font-size:16px; }
 
-/* ── REPORT PAGE ── */
-.report-section { padding: 16px 20px; }
-.report-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 12px;
+/* ── TOAST ── */
+.toast {
+  position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-14px);
+  background:var(--brown-dark);color:var(--cream);
+  border-radius:999px;padding:10px 20px;font-size:12px;font-weight:600;
+  z-index:300;opacity:0;transition:all 0.28s;
+  white-space:nowrap;max-width:360px;
+  box-shadow:0 4px 20px rgba(59,35,20,0.3);
 }
-.report-card-header {
-  background: rgba(255,255,255,0.03);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-}
-.report-card-title { font-size: 13px; font-weight: 700; }
-.report-badge {
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
-}
-.badge-pending { background: rgba(240,165,0,0.15); color: var(--accent-gold); }
-.badge-paid { background: rgba(42,157,92,0.15); color: var(--accent-green); }
-.report-rows { padding: 4px 0; }
-.report-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 16px;
-  font-size: 12px;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-.report-row:last-child { border-bottom: none; }
-.report-row .label { color: var(--text-secondary); }
-.report-row .value { font-weight: 600; font-family: 'Space Mono', monospace; font-size: 13px; }
-.report-row .value.green { color: var(--accent-green); }
-.report-row .value.gold { color: var(--accent-gold); }
+.toast.show { opacity:1;transform:translateX(-50%) translateY(0); }
+.toast.ok { background:var(--green); }
+.toast.err { background:var(--red); }
+.toast.warn { background:var(--gold);color:var(--brown-dark); }
 
-/* ── ANIMATIONS ── */
-@keyframes pulse-gold {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
-}
-.pulse { animation: pulse-gold 2s infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.spin { animation: spin 1s linear infinite; }
-
-/* ── UTILITY ── */
-.flex-between { display: flex; justify-content: space-between; align-items: center; }
-.divider { height: 1px; background: var(--border); margin: 0 20px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 600;
-}
-.chip-blue { background: rgba(0,91,181,0.2); color: var(--sea-line); }
-.chip-gold { background: rgba(240,165,0,0.15); color: var(--accent-gold); }
-.chip-green { background: rgba(42,157,92,0.2); color: #5ce89b; }
+/* ── UTILS ── */
+@keyframes spin { to{transform:rotate(360deg)} }
+.spin-anim { animation:spin 1s linear infinite;display:inline-block; }
+.divider { height:1px;background:rgba(196,137,90,0.18);margin:0 18px; }
 </style>
 </head>
 <body>
-
 <div id="app">
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <div>
-      <div class="topbar-title">小站大作站</div>
-      <div class="topbar-sub">鐵定好玩</div>
-    </div>
-    <div class="topbar-user" id="topbar-user-area">
-      <button class="login-btn" id="topbar-login-btn" onclick="openLoginModal()">登入</button>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="topbar-title">小站大作站</span>
+    <span class="topbar-sub">鐵定好玩</span>
+  </div>
+  <div class="topbar-right" id="topbar-right">
+    <button class="login-pill" onclick="openLogin()">登入會員</button>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: 首頁 ═══════════ -->
+<div id="pg-home" class="page active page-content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-stamp">Taiwan Railways · 2026 Summer</div>
+    <div class="hero-title">下一站，<br>不只是<span class="hl">下車</span></div>
+    <div class="hero-sub">有票就能玩，登入更完整<br>今天的小站，等你來解鎖</div>
+    <div class="hero-ctas">
+      <button class="btn-warm" onclick="openVerify()">先拿今日回饋</button>
+      <button class="btn-outline" onclick="nav('pg-score','score')">我要玩排行</button>
     </div>
   </div>
 
-  <!-- ════════════════ PAGE: 首頁 ════════════════ -->
-  <div id="page-home" class="page active page-content">
-    <!-- HERO -->
-    <div class="hero">
-      <div class="hero-rail"></div>
-      <div style="position:relative">
-        <div class="hero-eyebrow">Taiwan Railways · 2026 Summer</div>
-        <div class="hero-title">下一站，<br>不只是<span>下車</span></div>
-        <div class="hero-sub">有票就能玩，登入更完整<br>今天的小站，等你來解鎖</div>
-        <div class="hero-ctas">
-          <button class="btn-primary" onclick="showPage('page-mode'); setNav('mode')">先拿今日回饋</button>
-          <button class="btn-secondary" onclick="showPage('page-score'); setNav('score')">我要玩排行</button>
-        </div>
-      </div>
+  <div class="steps-strip">
+    <div class="step"><span class="step-emoji">🎫</span><div class="step-text">驗證到站</div></div>
+    <div class="step"><span class="step-emoji">🏪</span><div class="step-text">逛合作店</div></div>
+    <div class="step"><span class="step-emoji">📖</span><div class="step-text">開圖鑑</div></div>
+  </div>
+
+  <!-- TODAY STATION -->
+  <div class="section">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+      <div><div class="sec-label">今日推薦</div><div class="sec-title">📍 談文站</div></div>
+      <button class="sec-more" onclick="nav('pg-map','map')">看全圖 →</button>
     </div>
-
-    <!-- STEPS -->
-    <div class="steps-bar">
-      <div class="step-item">
-        <span class="step-num">01</span>
-        <div class="step-text">驗證到站</div>
-      </div>
-      <div class="step-item">
-        <span class="step-num">02</span>
-        <div class="step-text">逛合作店</div>
-      </div>
-      <div class="step-item">
-        <span class="step-num">03</span>
-        <div class="step-text">開圖鑑</div>
-      </div>
-    </div>
-
-    <!-- TODAY STATION -->
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">📍 今日推薦站</div>
-        <button class="section-more" onclick="showPage('page-map'); setNav('map')">看全部 →</button>
-      </div>
-      <div class="station-today">
-        <div class="station-today-header">
-          <div class="station-badge">🏖️</div>
-          <div class="station-info">
-            <h3>談文站</h3>
-            <p>海線・首次到站 +1200 活動積分</p>
-          </div>
-          <div class="chip chip-blue">海線</div>
-        </div>
-        <div class="station-today-body">
-          <div class="shop-list-mini">
-            <div class="shop-mini-item">
-              <div class="shop-mini-icon">🍵</div>
-              <div class="shop-mini-name">阿伯米苔目</div>
-              <div class="shop-mini-tag">-NT$30</div>
-            </div>
-            <div class="shop-mini-item">
-              <div class="shop-mini-icon">🛍️</div>
-              <div class="shop-mini-name">海線特產伴手禮</div>
-              <div class="shop-mini-tag">-NT$50</div>
-            </div>
-          </div>
-          <button class="verify-btn" onclick="openVerifyModal()">🎫 驗證到站，領取回饋</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TODAY TASKS -->
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">🎯 今日任務</div>
-      </div>
-      <div class="task-card" onclick="showToast('✅ 任務「初訪海線」已追蹤中', 'info')">
-        <div class="task-icon blue">🚂</div>
-        <div class="task-body">
-          <div class="task-title">初訪海線｜抵達任何海線小站</div>
-          <div class="task-progress-bar">
-            <div class="task-progress-fill" style="width:0%;background:var(--sea-line)"></div>
-          </div>
-        </div>
-        <div class="task-pts">+800</div>
-      </div>
-      <div class="task-card" onclick="showToast('✅ 任務「嚐鮮一口」已追蹤中', 'info')">
-        <div class="task-icon gold">🍜</div>
-        <div class="task-body">
-          <div class="task-title">嚐鮮一口｜消費任意合作店家</div>
-          <div class="task-progress-bar">
-            <div class="task-progress-fill" style="width:0%;background:var(--accent-gold)"></div>
-          </div>
-        </div>
-        <div class="task-pts">+500</div>
-      </div>
-      <div class="task-card" onclick="showToast('✅ 任務「路線達人」已追蹤中', 'info')">
-        <div class="task-icon green">🗺️</div>
-        <div class="task-body">
-          <div class="task-title">路線達人｜解鎖海線連續 3 站</div>
-          <div class="task-progress-bar">
-            <div class="task-progress-fill" style="width:33%;background:var(--accent-green)"></div>
-          </div>
-        </div>
-        <div class="task-pts">+2000</div>
-      </div>
-    </div>
-
-    <!-- ACTIVITY LOG -->
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">⚡ 最新動態</div>
-      </div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--accent-gold)"></div>
-      <div class="activity-text"><strong>玉米彩虹🌈</strong> 完成海線全線制霸</div>
-      <div class="activity-time">02:14</div>
-      <div class="activity-pts" style="color:var(--accent-gold)">+5000</div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--sea-line)"></div>
-      <div class="activity-text"><strong>鐵道小白</strong> 解鎖 談文站 圖鑑</div>
-      <div class="activity-time">03:41</div>
-      <div class="activity-pts" style="color:var(--sea-line)">+1200</div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--accent-green)"></div>
-      <div class="activity-text"><strong>好奇的旅人</strong> 在 阿伯米苔目 消費折抵</div>
-      <div class="activity-time">04:20</div>
-      <div class="activity-pts" style="color:var(--accent-green)">-NT$30</div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--mountain-line)"></div>
-      <div class="activity-text"><strong>週末鐵道控</strong> 解鎖 三義站 圖鑑</div>
-      <div class="activity-time">05:55</div>
-      <div class="activity-pts" style="color:var(--mountain-line)">+1000</div>
-    </div>
-    <div style="height:20px"></div>
-  </div><!-- /page-home -->
-
-  <!-- ════════════════ PAGE: 參與模式 ════════════════ -->
-  <div id="page-mode" class="page page-content">
-    <div class="mode-page">
-      <div class="mode-title">你想怎麼參加？</div>
-      <div class="mode-sub">兩種方式都能玩，隨時可以轉換</div>
-
-      <div class="mode-card instant" onclick="openVerifyModal()">
-        <div class="mode-card-tag">免登入</div>
-        <div class="mode-card-title">基本回饋模式</div>
-        <div class="mode-card-desc">臨時起意也沒關係。驗證票券後立刻拿到本站折抵碼，30 秒就能完成。</div>
-        <div class="mode-checklist">
-          <div class="mode-check"><span class="check-icon">✅</span> 免登入、免下載</div>
-          <div class="mode-check"><span class="check-icon">✅</span> 驗證票券即可領回饋</div>
-          <div class="mode-check"><span class="check-icon">✅</span> 當日合作店家折抵</div>
-          <div class="mode-check"><span class="check-icon">❌</span> 不累積圖鑑與排行</div>
-        </div>
-        <button class="mode-btn-full" onclick="event.stopPropagation(); openVerifyModal()">先拿回饋 →</button>
-      </div>
-
-      <div class="mode-card game" onclick="openLoginModal()">
-        <div class="mode-card-tag">登入會員</div>
-        <div class="mode-card-title">完整遊戲模式</div>
-        <div class="mode-card-desc">把每一站收進你的收藏櫃。圖鑑、任務、排行榜，還有跨站挑戰路線。</div>
-        <div class="mode-checklist">
-          <div class="mode-check"><span class="check-icon">✅</span> 車站圖鑑永久保存</div>
-          <div class="mode-check"><span class="check-icon">✅</span> 任務章戳與排行榜</div>
-          <div class="mode-check"><span class="check-icon">✅</span> 回饋額度自動累積</div>
-          <div class="mode-check"><span class="check-icon">✅</span> 補登與客服支援</div>
-        </div>
-        <button class="mode-btn-full" onclick="event.stopPropagation(); openLoginModal()">我要玩完整版 →</button>
-      </div>
-
-      <div class="mode-compare-table">
-        <div class="compare-row header">
-          <span>功能</span>
-          <span style="text-align:center">免登入</span>
-          <span style="text-align:center">完整版</span>
-        </div>
-        <div class="compare-row">
-          <span>當日店家折抵</span>
-          <span class="compare-val">✅</span>
-          <span class="compare-val">✅</span>
-        </div>
-        <div class="compare-row">
-          <span>車站圖鑑解鎖</span>
-          <span class="compare-val">❌</span>
-          <span class="compare-val">✅</span>
-        </div>
-        <div class="compare-row">
-          <span>排行榜參與</span>
-          <span class="compare-val">❌</span>
-          <span class="compare-val">✅</span>
-        </div>
-        <div class="compare-row">
-          <span>任務章戳</span>
-          <span class="compare-val">❌</span>
-          <span class="compare-val">✅</span>
-        </div>
-        <div class="compare-row">
-          <span>補登申請</span>
-          <span class="compare-val">❌</span>
-          <span class="compare-val">✅</span>
-        </div>
-      </div>
-
-      <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:14px;line-height:1.6">
-        先拿回饋，喜歡再登入。<br>24 小時內登入，還能認領今天的旅程。
-      </p>
-    </div>
-  </div><!-- /page-mode -->
-
-  <!-- ════════════════ PAGE: 遊戲地圖 ════════════════ -->
-  <div id="page-map" class="page page-content">
-    <div style="padding:16px 20px 8px">
-      <div style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:900;margin-bottom:4px">遊戲地圖</div>
-      <div style="font-size:12px;color:var(--text-secondary)">點擊任意站點查看詳情</div>
-    </div>
-    <div class="map-controls">
-      <button class="filter-chip active" onclick="filterMap(this,'all')">全部路線</button>
-      <button class="filter-chip" onclick="filterMap(this,'sea')">🌊 海線</button>
-      <button class="filter-chip" onclick="filterMap(this,'mountain')">⛰️ 山線</button>
-      <button class="filter-chip" onclick="filterMap(this,'east')">🌸 東部</button>
-      <button class="filter-chip" onclick="filterMap(this,'shop')">🏪 有店家</button>
-      <button class="filter-chip" onclick="filterMap(this,'task')">🎯 有任務</button>
-    </div>
-    <div class="railway-map">
-      <!-- SEA LINE -->
-      <div class="line-section" id="line-sea">
-        <div class="line-label">
-          <div class="line-dot" style="background:var(--sea-line)"></div>
-          <span style="color:var(--sea-line)">海岸線</span>
-          <span style="color:var(--text-muted);font-size:10px">苗栗 → 彰化</span>
-        </div>
-        <div class="stations-row">
-          <div class="station-node" onclick="openStationDetail('談文','海線',true,'🏖️','談文站位於苗栗縣，是海線最著名的浪漫小站。日落時分，從月台就能遠眺台灣海峽，是攝影愛好者的聖地。站旁阿伯米苔目每日限量，錯過就等明天。','1200')">
-            <div class="station-circle current">談<div class="unlock-dot"></div></div>
-            <div class="station-name-small">談文</div>
-          </div>
-          <div class="line-connector" style="background:var(--sea-line)"></div>
-          <div class="station-node" onclick="openStationDetail('大山','海線',true,'🌾','大山站周邊是苗栗著名的高麗菜產地。每年秋冬，翠綠的高麗菜田一路延伸至海岸，是少數能近距離感受台灣農村風光的小站。','1000')">
-            <div class="station-circle unlocked">大<div class="unlock-dot"></div></div>
-            <div class="station-name-small">大山</div>
-          </div>
-          <div class="line-connector" style="background:var(--sea-line)"></div>
-          <div class="station-node" onclick="openStationDetail('新埔','海線',false,'🐟','新埔站距離海岸步行僅需 10 分鐘。漁港旁的炸物攤從清晨就開始營業，現炸白帶魚是在地人的早餐。本站首次到站可解鎖限定任務。','900')">
-            <div class="station-circle locked">新</div>
-            <div class="station-name-small">新埔</div>
-          </div>
-          <div class="line-connector" style="background:var(--sea-line)"></div>
-          <div class="station-node" onclick="openStationDetail('龍港','海線',false,'🦀','龍港站舊名「大甲溪口」，是台灣海線最小的招呼站之一。站內保留日治時代的木造候車椅，站外就是著名的螃蟹產地。','800')">
-            <div class="station-circle locked">龍</div>
-            <div class="station-name-small">龍港</div>
-          </div>
-          <div class="line-connector" style="background:var(--sea-line)"></div>
-          <div class="station-node" onclick="openStationDetail('白沙屯','海線',false,'🎪','白沙屯是每年媽祖進香的重要廟宇所在地。農曆年後的進香季，大批信徒從各地湧入。站旁的廟口小吃從日出開賣到深夜。','1500')">
-            <div class="station-circle locked">白</div>
-            <div class="station-name-small">白沙屯</div>
-          </div>
-          <div class="line-connector" style="background:var(--sea-line)"></div>
-          <div class="station-node" onclick="openStationDetail('通霄','海線',false,'🏄','通霄站距離通霄神通廟與海水浴場僅5分鐘車程。夏季是衝浪客的天堂，冬天則以溫泉聞名。','700')">
-            <div class="station-circle locked">通</div>
-            <div class="station-name-small">通霄</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MOUNTAIN LINE -->
-      <div class="line-section" id="line-mountain">
-        <div class="line-label">
-          <div class="line-dot" style="background:var(--mountain-line)"></div>
-          <span style="color:var(--mountain-line)">山線</span>
-          <span style="color:var(--text-muted);font-size:10px">台中 → 苗栗</span>
-        </div>
-        <div class="stations-row">
-          <div class="station-node" onclick="openStationDetail('三義','山線',true,'🪵','三義是台灣最著名的木雕藝術重鎮。老街上百年以上的木雕工坊林立，每件作品都是師傅數十年的功力結晶。火車站本身也是日治時代的歷史建築。','1000')">
-            <div class="station-circle unlocked">三<div class="unlock-dot"></div></div>
-            <div class="station-name-small">三義</div>
-          </div>
-          <div class="line-connector" style="background:var(--mountain-line)"></div>
-          <div class="station-node" onclick="openStationDetail('泰安','山線',false,'🌿','泰安舊站是目前台灣保存最完整的日治時代鐵道站房之一，廢站後成為熱門拍照景點。新站雖已遷移，老站依然散發著歷史的靜謐。','1100')">
-            <div class="station-circle locked">泰</div>
-            <div class="station-name-small">泰安</div>
-          </div>
-          <div class="line-connector" style="background:var(--mountain-line)"></div>
-          <div class="station-node" onclick="openStationDetail('后里','山線',false,'🌷','后里是台灣最大的花卉產地之一，也是馬術運動的重鎮。每年春天的花卉博覽會吸引數十萬人造訪，站前就有直通花田的腳踏車道。','750')">
-            <div class="station-circle locked">后</div>
-            <div class="station-name-small">后里</div>
-          </div>
-          <div class="line-connector" style="background:var(--mountain-line)"></div>
-          <div class="station-node" onclick="openStationDetail('豐原','山線',false,'🎋','豐原是台中地區的文化重鎮，廟東夜市是台灣最有名的古早味夜市之一。廟口排骨酥麵、紅豆湯圓是來豐原必嚐的在地滋味。','600')">
-            <div class="station-circle locked">豐</div>
-            <div class="station-name-small">豐原</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- EAST LINE -->
-      <div class="line-section" id="line-east">
-        <div class="line-label">
-          <div class="line-dot" style="background:var(--east-line)"></div>
-          <span style="color:var(--east-line)">東部幹線</span>
-          <span style="color:var(--text-muted);font-size:10px">花蓮 → 台東</span>
-        </div>
-        <div class="stations-row">
-          <div class="station-node" onclick="openStationDetail('鳳林','東部',false,'🌽','鳳林是花東縱谷最重要的客家聚落，也是台灣人口比例最高的校長故鄉。鎮上保留著完整的客家夥房建築群，菸樓是最具代表性的地景。','1300')">
-            <div class="station-circle locked">鳳</div>
-            <div class="station-name-small">鳳林</div>
-          </div>
-          <div class="line-connector" style="background:var(--east-line)"></div>
-          <div class="station-node" onclick="openStationDetail('光復','東部',false,'🌾','光復糖廠是花東最受歡迎的觀光景點，日治時代的製糖設備被完整保存下來。園區內的冰淇淋以新鮮甘蔗汁製成，是必吃的在地名物。','900')">
-            <div class="station-circle locked">光</div>
-            <div class="station-name-small">光復</div>
-          </div>
-          <div class="line-connector" style="background:var(--east-line)"></div>
-          <div class="station-node" onclick="openStationDetail('瑞穗','東部',false,'🥭','瑞穗以牧場與溫泉聞名全台，瑞穗牛奶更是台灣品質最受肯定的鮮乳之一。每年芒果季，站旁的果攤堆滿了各式品種的花東芒果。','800')">
-            <div class="station-circle locked">瑞</div>
-            <div class="station-name-small">瑞穗</div>
-          </div>
-          <div class="line-connector" style="background:var(--east-line)"></div>
-          <div class="station-node" onclick="openStationDetail('玉里','東部',false,'🍚','玉里是花東縱谷的中心，以玉里麵聞名全台。這碗看似普通的陽春麵，因為獨特的製作工法，成為花東旅遊最具代表性的飲食文化之一。','1000')">
-            <div class="station-circle locked">玉</div>
-            <div class="station-name-small">玉里</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- RECOMMENDED ROUTE -->
-      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:8px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-          <span style="font-size:18px">🌊</span>
-          <div>
-            <div style="font-size:13px;font-weight:700">今日推薦：海線小站 3 連解</div>
-            <div style="font-size:11px;color:var(--text-secondary)">談文 → 大山 → 新埔｜完成再拿 +2000 積分</div>
-          </div>
-        </div>
-        <button class="verify-btn" style="padding:10px" onclick="showToast('🗺️ 路線任務已加入追蹤！', 'success')">加入路線挑戰</button>
-      </div>
-    </div>
-  </div><!-- /page-map -->
-
-  <!-- ════════════════ PAGE: 車站圖鑑 ════════════════ -->
-  <div id="page-catalog" class="page page-content">
-    <div class="catalog-hero">
-      <div class="catalog-station-info">
-        <div class="catalog-station-name">談文站</div>
-        <div class="catalog-station-meta">
-          <span>海岸線</span>
-          <span>海線 7 站</span>
-        </div>
-        <div class="unlock-badge">✅ 已解鎖｜2026/07/14 15:22</div>
-      </div>
-    </div>
-
-    <div style="padding:14px 20px">
-      <div style="display:flex;gap:10px;margin-bottom:4px">
-        <div style="flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center">
-          <div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--sea-line)">2</div>
-          <div style="font-size:10px;color:var(--text-secondary)">到站次數</div>
-        </div>
-        <div style="flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center">
-          <div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--accent-gold)">1</div>
-          <div style="font-size:10px;color:var(--text-secondary)">任務章戳</div>
-        </div>
-        <div style="flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center">
-          <div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--accent-green)">1</div>
-          <div style="font-size:10px;color:var(--text-secondary)">店家折抵</div>
-        </div>
-      </div>
-    </div>
-
-    <div style="padding:0 20px 16px">
-      <div class="modal-section-title">站點故事</div>
-      <div class="story-text">
-        談文站位於苗栗縣，是海線最著名的浪漫小站。日落時分，從月台就能遠眺台灣海峽，是攝影愛好者的聖地。站旁「阿伯米苔目」每日限量，純手工製作，錯過就等明天。
-      </div>
-    </div>
-
-    <div style="padding:0 20px 16px">
-      <div class="modal-section-title">站點任務</div>
-      <div class="task-card" style="margin-bottom:8px">
-        <div class="task-icon gold">🏅</div>
-        <div class="task-body">
-          <div class="task-title">消費合作店家 1 次</div>
-          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">0 / 1 完成</div>
-          <div class="task-progress-bar" style="margin-top:6px">
-            <div class="task-progress-fill" style="width:0%;background:var(--accent-gold)"></div>
-          </div>
-        </div>
-        <div class="task-pts">+500</div>
-      </div>
-      <div class="task-card" style="margin-bottom:0">
-        <div class="task-icon blue">📸</div>
-        <div class="task-body">
-          <div class="task-title">連續到站 3 日</div>
-          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">1 / 3 完成</div>
-          <div class="task-progress-bar" style="margin-top:6px">
-            <div class="task-progress-fill" style="width:33%;background:var(--sea-line)"></div>
-          </div>
-        </div>
-        <div class="task-pts">+1500</div>
-      </div>
-    </div>
-
-    <div style="padding:0 20px 16px">
-      <div class="modal-section-title">合作店家</div>
-      <div class="shop-mini-item" style="margin-bottom:8px;padding:12px">
-        <div class="shop-mini-icon">🍵</div>
+    <div class="station-card">
+      <div class="station-card-head">
+        <div class="station-icon-box">🏖️</div>
         <div>
-          <div style="font-size:13px;font-weight:600">阿伯米苔目</div>
-          <div style="font-size:11px;color:var(--text-secondary)">步行 3 分鐘</div>
+          <div class="station-card-name">談文站</div>
+          <div class="station-card-meta">首次到站 +1200 活動積分</div>
         </div>
-        <div class="chip chip-gold">-NT$30</div>
+        <div class="line-tag">海線</div>
       </div>
-      <div class="shop-mini-item" style="padding:12px">
-        <div class="shop-mini-icon">🛍️</div>
-        <div>
-          <div style="font-size:13px;font-weight:600">海線特產伴手禮</div>
-          <div style="font-size:11px;color:var(--text-secondary)">步行 5 分鐘</div>
-        </div>
-        <div class="chip chip-gold">-NT$50</div>
+      <div class="station-card-body">
+        <div class="shop-row"><span class="shop-emoji">🍵</span><span class="shop-name">阿伯米苔目</span><span class="discount-badge">-NT$30</span></div>
+        <div class="shop-row"><span class="shop-emoji">🛍️</span><span class="shop-name">海線特產伴手禮</span><span class="discount-badge">-NT$50</span></div>
+        <button class="verify-cta" onclick="openVerify()">🎫 驗證到站，領取回饋</button>
       </div>
+    </div>
+  </div>
+
+  <!-- TRAIN BOARD (取代舊的「參與」格) -->
+  <div class="section" style="padding-top:4px">
+    <div class="sec-label">車次動態</div>
+    <div class="sec-title" style="margin-bottom:0">列車即時資訊</div>
+  </div>
+  <div class="train-board">
+    <div class="train-board-header">
+      <span class="train-board-title">談文站 到站列車</span>
+      <div class="live-dot"></div>
+    </div>
+    <div class="train-row">
+      <div class="train-num">1131</div>
+      <div class="train-info">
+        <div class="train-route">莒光號 ← 苗栗→彰化</div>
+        <div class="train-stops">本次停靠：談文・大山・新埔</div>
+      </div>
+      <div class="train-status status-arriving">即將到站</div>
+      <div class="train-time">15:48</div>
+    </div>
+    <div class="train-row">
+      <div class="train-num">4028</div>
+      <div class="train-info">
+        <div class="train-route">區間車 ← 竹南→彰化</div>
+        <div class="train-stops">全線停靠各站</div>
+      </div>
+      <div class="train-status status-on-time">準時</div>
+      <div class="train-time">16:12</div>
+    </div>
+    <div class="train-row">
+      <div class="train-num">119</div>
+      <div class="train-info">
+        <div class="train-route">自強號 ← 台北→高雄</div>
+        <div class="train-stops">本次不停靠談文</div>
+      </div>
+      <div class="train-status status-delay">晚 8 分</div>
+      <div class="train-time">16:35</div>
+    </div>
+    <div class="train-row">
+      <div class="train-num">4030</div>
+      <div class="train-info">
+        <div class="train-route">區間車 ← 竹南→彰化</div>
+        <div class="train-stops">全線停靠各站</div>
+      </div>
+      <div class="train-status status-on-time">準時</div>
+      <div class="train-time">17:04</div>
+    </div>
+  </div>
+
+  <!-- TASKS -->
+  <div class="section">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+      <div><div class="sec-label">本站任務</div><div class="sec-title">🎯 今日挑戰</div></div>
+    </div>
+    <div class="task-item" onclick="toast('✅ 任務「探訪小站」追蹤中','ok')">
+      <div class="task-icon-box ti-orange">🚂</div>
+      <div class="task-body">
+        <div class="task-name">初訪海線｜抵達任何海線小站</div>
+        <div class="task-bar"><div class="task-fill" style="width:0%;background:var(--sea-line)"></div></div>
+      </div>
+      <div class="task-pts">+800</div>
+    </div>
+    <div class="task-item" onclick="toast('✅ 任務「嚐鮮」追蹤中','ok')">
+      <div class="task-icon-box ti-gold">🍜</div>
+      <div class="task-body">
+        <div class="task-name">嚐鮮一口｜消費任意合作店家</div>
+        <div class="task-bar"><div class="task-fill" style="width:0%;background:var(--gold)"></div></div>
+      </div>
+      <div class="task-pts">+500</div>
+    </div>
+    <div class="task-item" onclick="toast('✅ 任務「海線 5 站」追蹤中','ok')">
+      <div class="task-icon-box ti-green">🗺️</div>
+      <div class="task-body">
+        <div class="task-name">海線漫遊｜累積解鎖海線 5 站</div>
+        <div class="task-bar"><div class="task-fill" style="width:40%;background:var(--green)"></div></div>
+      </div>
+      <div class="task-pts">+2000</div>
+    </div>
+    <div class="task-item" onclick="toast('✅ 任務「拍下夕陽」追蹤中','ok')">
+      <div class="task-icon-box ti-teal">📸</div>
+      <div class="task-body">
+        <div class="task-name">限定任務｜談文月台拍一張夕陽照</div>
+        <div class="task-bar"><div class="task-fill" style="width:0%;background:var(--teal)"></div></div>
+      </div>
+      <div class="task-pts">+1000</div>
+    </div>
+  </div>
+
+  <!-- LIVE FEED - 只顯示到站紀錄，不含別人消費 -->
+  <div class="section" style="padding-bottom:8px">
+    <div class="sec-label">社群動態</div>
+    <div class="sec-title">⚡ 剛剛發生</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--gold)"></div>
+    <div class="act-text"><strong>玉米彩虹🌈</strong> 完成海線全線制霸任務</div>
+    <div class="act-time">14:02</div>
+    <div class="act-val" style="color:var(--gold)">+5000</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--sea-line)"></div>
+    <div class="act-text"><strong>週末鐵道控</strong> 解鎖 談文站 圖鑑</div>
+    <div class="act-time">14:19</div>
+    <div class="act-val" style="color:var(--teal)">+1200</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--mountain-line)"></div>
+    <div class="act-text"><strong>鐵路便當人生</strong> 解鎖 三義站 圖鑑</div>
+    <div class="act-time">14:41</div>
+    <div class="act-val" style="color:var(--mountain-line)">+1000</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--green)"></div>
+    <div class="act-text"><strong>好奇的旅人</strong> 在談文站完成限定任務</div>
+    <div class="act-time">15:03</div>
+    <div class="act-val" style="color:var(--green)">+1000</div>
+  </div>
+
+  <!-- POS ENTRY -->
+  <div style="padding:18px">
+    <div style="border:1.5px dashed rgba(74,124,89,0.35);border-radius:var(--radius);padding:15px;text-align:center;cursor:pointer;background:rgba(74,124,89,0.03)" onclick="nav('pg-pos','pos')">
+      <div style="font-size:26px;margin-bottom:5px">🏪</div>
+      <div style="font-size:14px;font-weight:700;color:var(--green)">店家掃碼 POS</div>
+      <div style="font-size:11px;color:var(--track-gray);margin-top:3px">店家專用・掃碼核銷・對帳報表</div>
+    </div>
+  </div>
+</div>
+<!-- /pg-home -->
+
+<!-- ═══════════ PAGE: 參與模式 ═══════════ -->
+<div id="pg-mode" class="page page-content">
+  <div class="mode-page">
+    <div class="mode-page-title">你想怎麼參加？</div>
+    <div class="mode-page-sub">兩種方式都能玩，隨時可以轉換。先拿回饋，喜歡再登入。</div>
+
+    <div class="mode-card mc-instant" onclick="openVerify()">
+      <div class="mode-card-tag">免登入</div>
+      <div class="mode-card-title">基本回饋模式</div>
+      <div class="mode-card-desc">臨時起意也沒關係。驗證票券後立刻拿到本站折抵碼，30 秒搞定。</div>
+      <div class="mode-checklist">
+        <div class="mode-check">✅ 免登入、免下載</div>
+        <div class="mode-check">✅ 驗證票券即可領回饋</div>
+        <div class="mode-check">✅ 當日合作店家折抵</div>
+        <div class="mode-check">❌ 不累積圖鑑與排行</div>
+      </div>
+      <button class="mode-full-btn" onclick="event.stopPropagation();openVerify()">先拿回饋 →</button>
     </div>
 
-    <div style="padding:0 20px 16px">
-      <div class="modal-section-title">附近景點</div>
-      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;display:flex;gap:10px;align-items:center;margin-bottom:8px">
-        <span style="font-size:22px">🌅</span>
-        <div>
-          <div style="font-size:13px;font-weight:600">談文海邊落日觀景點</div>
-          <div style="font-size:11px;color:var(--text-secondary)">步行 8 分鐘</div>
-        </div>
+    <div class="mode-card mc-game" onclick="openLogin()">
+      <div class="mode-card-tag">登入會員</div>
+      <div class="mode-card-title">完整遊戲模式</div>
+      <div class="mode-card-desc">把每一站收進你的收藏櫃。圖鑑、任務、排行榜，路線挑戰全都來。</div>
+      <div class="mode-checklist">
+        <div class="mode-check">✅ 車站圖鑑永久保存</div>
+        <div class="mode-check">✅ 任務積分與排行榜</div>
+        <div class="mode-check">✅ 回饋額度自動累積</div>
+        <div class="mode-check">✅ 補登與客服支援</div>
       </div>
-      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;display:flex;gap:10px;align-items:center">
-        <span style="font-size:22px">🚂</span>
-        <div>
-          <div style="font-size:13px;font-weight:600">月台觀景平台</div>
-          <div style="font-size:11px;color:var(--text-secondary)">站內</div>
-        </div>
-      </div>
+      <button class="mode-full-btn" onclick="event.stopPropagation();openLogin()">我要玩完整版 →</button>
     </div>
 
-    <div style="padding:0 20px 16px">
-      <div class="modal-section-title">我的收藏紀錄</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-        <div class="catalog-card unlocked" onclick="showToast('🏖️ 談文站 – 已解鎖', 'success')">
-          <div class="catalog-card-icon">🏖️</div>
-          <div class="catalog-card-name">談文站</div>
-          <div class="catalog-card-date">07/14</div>
-        </div>
-        <div class="catalog-card unlocked" onclick="showToast('🌾 大山站 – 已解鎖', 'success')">
-          <div class="catalog-card-icon">🌾</div>
-          <div class="catalog-card-name">大山站</div>
-          <div class="catalog-card-date">06/28</div>
-        </div>
-        <div class="catalog-card unlocked" onclick="showToast('🪵 三義站 – 已解鎖', 'success')">
-          <div class="catalog-card-icon">🪵</div>
-          <div class="catalog-card-name">三義站</div>
-          <div class="catalog-card-date">05/11</div>
-        </div>
-        <div class="catalog-card locked">
-          <div class="catalog-card-icon" style="opacity:0.3">🐟</div>
-          <div class="catalog-card-name" style="opacity:0.4">新埔站</div>
-          <div class="lock-overlay">🔒</div>
-        </div>
-        <div class="catalog-card locked">
-          <div class="catalog-card-icon" style="opacity:0.3">🦀</div>
-          <div class="catalog-card-name" style="opacity:0.4">龍港站</div>
-          <div class="lock-overlay">🔒</div>
-        </div>
-        <div class="catalog-card locked">
-          <div class="catalog-card-icon" style="opacity:0.3">🎪</div>
-          <div class="catalog-card-name" style="opacity:0.4">白沙屯</div>
-          <div class="lock-overlay">🔒</div>
-        </div>
-      </div>
+    <div class="compare-table">
+      <div class="compare-row hdr"><span>功能比較</span><span style="text-align:center">免登入</span><span style="text-align:center">完整版</span></div>
+      <div class="compare-row"><span>當日店家折抵</span><span class="compare-val">✅</span><span class="compare-val">✅</span></div>
+      <div class="compare-row"><span>車站圖鑑解鎖</span><span class="compare-val">❌</span><span class="compare-val">✅</span></div>
+      <div class="compare-row"><span>排行榜參與</span><span class="compare-val">❌</span><span class="compare-val">✅</span></div>
+      <div class="compare-row"><span>任務章戳</span><span class="compare-val">❌</span><span class="compare-val">✅</span></div>
+      <div class="compare-row"><span>補登申請</span><span class="compare-val">❌</span><span class="compare-val">✅</span></div>
     </div>
-  </div><!-- /page-catalog -->
-
-  <!-- ════════════════ PAGE: 積分排行 ════════════════ -->
-  <div id="page-score" class="page page-content">
-    <div class="score-hero">
-      <div style="position:relative">
-        <div class="score-label">活動積分</div>
-        <div class="score-main" id="score-display">12,800</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px">
-          目前排名 <span style="color:var(--accent-gold);font-weight:700">#28</span>
-          ｜差 <span style="color:var(--sea-line)">900</span> 分追上前一名
-        </div>
-      </div>
-    </div>
-
-    <div class="score-cards">
-      <div class="score-card gold">
-        <div class="score-card-value">NT$30</div>
-        <div class="score-card-label">今日可用回饋</div>
-        <div class="score-card-sub pulse" style="color:var(--accent-red)">⏰ 23:59 到期</div>
-      </div>
-      <div class="score-card green">
-        <div class="score-card-value">3</div>
-        <div class="score-card-label">已解鎖車站</div>
-        <div class="score-card-sub">海線 2 ｜山線 1</div>
-      </div>
-      <div class="score-card blue">
-        <div class="score-card-value">248</div>
-        <div class="score-card-label">台鐵點數</div>
-        <div class="score-card-sub"><a style="color:var(--sea-line);font-size:10px;cursor:pointer" onclick="showToast('🔗 前往台鐵會員頁', 'info')">前往會員頁 →</a></div>
-      </div>
-      <div class="score-card" style="background:var(--bg-card)">
-        <div class="score-card-value" style="color:var(--mountain-line)">2</div>
-        <div class="score-card-label">任務章戳</div>
-        <div class="score-card-sub">已完成 2 個任務</div>
-      </div>
-    </div>
-
-    <div style="padding:0 16px 12px">
-      <div style="font-size:10px;color:var(--text-muted);background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;padding:10px 12px;line-height:1.8">
-        💡 <strong style="color:var(--text-secondary)">活動積分</strong>是拿來衝排行的 ·
-        <strong style="color:var(--accent-gold)">今日可用回饋</strong>是拿來店家折抵的 ·
-        <strong style="color:var(--sea-line)">台鐵點數</strong>是你的會員點數，不和排行榜互算
-      </div>
-    </div>
-
-    <div class="leaderboard-tabs">
-      <button class="lb-tab active" onclick="switchTab(this,'total')">總排名</button>
-      <button class="lb-tab" onclick="switchTab(this,'small')">小站排名</button>
-      <button class="lb-tab" onclick="switchTab(this,'route')">路線排名</button>
-    </div>
-
-    <div id="lb-list">
-      <div class="lb-item">
-        <div class="lb-rank top1">1</div>
-        <div class="lb-avatar" style="background:linear-gradient(135deg,#f0a500,#ff6b35)">🏆</div>
-        <div><div class="lb-name">玉米彩虹🌈</div><div class="lb-stations">28 站解鎖</div></div>
-        <div class="lb-score">56,200</div>
-      </div>
-      <div class="lb-item">
-        <div class="lb-rank top2">2</div>
-        <div class="lb-avatar" style="background:linear-gradient(135deg,#888,#555)">🥈</div>
-        <div><div class="lb-name">週末鐵道控</div><div class="lb-stations">24 站解鎖</div></div>
-        <div class="lb-score">48,700</div>
-      </div>
-      <div class="lb-item">
-        <div class="lb-rank top3">3</div>
-        <div class="lb-avatar" style="background:linear-gradient(135deg,#cd7f32,#8b4513)">🥉</div>
-        <div><div class="lb-name">鐵路便當人生</div><div class="lb-stations">21 站解鎖</div></div>
-        <div class="lb-score">41,100</div>
-      </div>
-      <div class="lb-item">
-        <div class="lb-rank">4</div>
-        <div class="lb-avatar" style="background:linear-gradient(135deg,#4da6c8,#005bb5)">🚂</div>
-        <div><div class="lb-name">藍色列車迷</div><div class="lb-stations">18 站解鎖</div></div>
-        <div class="lb-score">37,500</div>
-      </div>
-      <div class="lb-item">
-        <div class="lb-rank">5</div>
-        <div class="lb-avatar" style="background:linear-gradient(135deg,#7c5cbf,#4a3580)">⛰️</div>
-        <div><div class="lb-name">山線征服者</div><div class="lb-stations">15 站解鎖</div></div>
-        <div class="lb-score">31,200</div>
-      </div>
-      <!-- more entries ... -->
-      <div class="lb-item" style="opacity:0.6;font-size:12px;color:var(--text-muted);justify-content:center;padding:8px">
-        ··· 第 6 - 27 名 ···
-      </div>
-      <div class="lb-item me">
-        <div class="lb-rank" style="color:var(--sea-line)">28</div>
-        <div class="lb-avatar" style="background:linear-gradient(135deg,var(--tra-blue),var(--sea-line))">你</div>
-        <div><div class="lb-name" style="color:var(--sea-line)">我 (旅人小明)</div><div class="lb-stations">3 站解鎖</div></div>
-        <div class="lb-score">12,800</div>
-      </div>
-    </div>
-
-    <!-- RECENT ACTIVITY -->
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">最近加分紀錄</div>
-      </div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--sea-line)"></div>
-      <div class="activity-text"><strong>談文站</strong> 首次到站解鎖</div>
-      <div class="activity-time">07/14</div>
-      <div class="activity-pts" style="color:var(--accent-gold)">+1200</div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--accent-green)"></div>
-      <div class="activity-text"><strong>阿伯米苔目</strong> 消費任務完成</div>
-      <div class="activity-time">07/14</div>
-      <div class="activity-pts" style="color:var(--accent-gold)">+500</div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--sea-line)"></div>
-      <div class="activity-text"><strong>大山站</strong> 首次到站解鎖</div>
-      <div class="activity-time">06/28</div>
-      <div class="activity-pts" style="color:var(--accent-gold)">+1000</div>
-    </div>
-    <div class="activity-item">
-      <div class="activity-dot" style="background:var(--mountain-line)"></div>
-      <div class="activity-text"><strong>三義站</strong> 首次到站解鎖</div>
-      <div class="activity-time">05/11</div>
-      <div class="activity-pts" style="color:var(--accent-gold)">+1000</div>
-    </div>
-    <div style="height:20px"></div>
-  </div><!-- /page-score -->
-
-  <!-- ════════════════ PAGE: 店家掃碼 (POS) ════════════════ -->
-  <div id="page-pos" class="page page-content">
-    <div class="pos-header">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <div>
-          <div class="pos-title">🏪 店家掃碼結帳</div>
-          <div class="pos-merchant" id="pos-merchant-name">阿伯米苔目 · 談文站</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:10px;color:var(--text-muted)">今日核銷</div>
-          <div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--accent-green)" id="pos-today-count">0</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SCAN ZONE -->
-    <div id="pos-scan-area">
-      <div class="pos-scan-zone" onclick="simulateScan()" id="scan-zone">
-        <div class="scan-corner tl"></div>
-        <div class="scan-corner tr"></div>
-        <div class="scan-corner bl"></div>
-        <div class="scan-corner br"></div>
-        <div class="scan-icon">📷</div>
-        <div class="scan-text">點擊模擬掃描旅客活動碼</div>
-        <div style="font-size:11px;color:var(--text-muted)">本碼僅限本次交易使用</div>
-      </div>
-
-      <!-- VERIFIED STATE -->
-      <div id="pos-verified" style="display:none;margin:0 20px;background:rgba(42,157,92,0.08);border:1px solid rgba(42,157,92,0.3);border-radius:var(--radius);padding:14px">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-          <span style="font-size:24px">✅</span>
-          <div>
-            <div style="font-size:13px;font-weight:700;color:var(--accent-green)">有效活動碼</div>
-            <div style="font-size:11px;color:var(--text-secondary)">談文站 · 剩餘 <span id="countdown" style="font-family:'Space Mono',monospace;color:var(--accent-gold);font-weight:700">04:58</span></div>
-          </div>
-        </div>
-        <div style="font-size:11px;color:var(--text-muted)">⚠️ 不顯示旅客個人資料</div>
-      </div>
-    </div>
-
-    <!-- AMOUNT INPUT -->
-    <div class="pos-input-section" style="margin-top:16px" id="pos-amount-section" style="display:none">
-      <div class="pos-input-label">消費金額（新台幣）</div>
-      <input type="number" class="pos-amount-input" id="pos-amount" placeholder="0" oninput="calcQuote(this.value)" min="0">
-    </div>
-
-    <!-- QUOTE RESULT -->
-    <div class="pos-quote-result" id="pos-quote">
-      <div class="pos-row">
-        <span style="color:var(--text-secondary)">原始消費金額</span>
-        <span class="amount-green" id="q-basket">NT$0</span>
-      </div>
-      <div class="pos-row">
-        <span style="color:var(--text-secondary)">活動回饋折抵</span>
-        <span style="color:var(--accent-red);font-family:'Space Mono',monospace" id="q-discount">-NT$0</span>
-      </div>
-      <div class="pos-row total">
-        <span>旅客實付</span>
-        <span class="amount-gold" id="q-total">NT$0</span>
-      </div>
-    </div>
-
-    <!-- CONFIRM -->
-    <button class="pos-confirm-btn" id="pos-confirm" onclick="confirmPOS()">✅ 確認交易</button>
-
-    <!-- SUCCESS -->
-    <div class="pos-success" id="pos-success">
-      <div class="pos-success-icon">🎉</div>
-      <div class="pos-success-title">交易成功！</div>
-      <div class="pos-tx-id" id="pos-tx-id">TX2026-XXXXXX</div>
-      <div class="pos-settlement-note">已加入本週結算批次</div>
-      <button class="mode-btn-full" style="background:var(--tra-blue-light);color:white;margin-top:16px;padding:12px;border-radius:10px;width:100%;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:'Noto Sans TC',sans-serif" onclick="resetPOS()">繼續下一筆</button>
-    </div>
-
-    <!-- MERCHANT REPORT PREVIEW -->
-    <div class="report-section">
-      <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;margin-bottom:12px">對帳報表</div>
-      <div class="report-card">
-        <div class="report-card-header">
-          <div class="report-card-title">本週結算預估 (W28)</div>
-          <div class="report-badge badge-pending">待撥款</div>
-        </div>
-        <div class="report-rows">
-          <div class="report-row">
-            <span class="label">成功交易筆數</span>
-            <span class="value" id="report-tx-count">0 筆</span>
-          </div>
-          <div class="report-row">
-            <span class="label">活動交易總客單</span>
-            <span class="value" id="report-basket">NT$0</span>
-          </div>
-          <div class="report-row">
-            <span class="label">活動折抵總額</span>
-            <span class="value" id="report-discount">NT$0</span>
-          </div>
-          <div class="report-row">
-            <span class="label">預估應撥付金額</span>
-            <span class="value green" id="report-net">NT$0</span>
-          </div>
-          <div class="report-row">
-            <span class="label">爭議截止日</span>
-            <span class="value" style="font-size:11px">2026/07/21</span>
-          </div>
-        </div>
-      </div>
-      <div class="report-card">
-        <div class="report-card-header">
-          <div class="report-card-title">上月結算 (6 月)</div>
-          <div class="report-badge badge-paid">已撥款</div>
-        </div>
-        <div class="report-rows">
-          <div class="report-row">
-            <span class="label">成功交易筆數</span>
-            <span class="value">47 筆</span>
-          </div>
-          <div class="report-row">
-            <span class="label">應撥付金額</span>
-            <span class="value green">NT$1,410</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div><!-- /page-pos -->
-
-  <!-- ════════════════ BOTTOM NAV ════════════════ -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-home" onclick="showPage('page-home'); setNav('home')">
-      <div class="nav-icon">🏠</div>
-      <div class="nav-label">首頁</div>
-    </button>
-    <button class="nav-item" id="nav-mode" onclick="showPage('page-mode'); setNav('mode')">
-      <div class="nav-icon">🎫</div>
-      <div class="nav-label">參與</div>
-    </button>
-    <button class="nav-item" id="nav-map" onclick="showPage('page-map'); setNav('map')">
-      <div class="nav-icon">🗺️</div>
-      <div class="nav-label">地圖</div>
-    </button>
-    <button class="nav-item" id="nav-catalog" onclick="showPage('page-catalog'); setNav('catalog')">
-      <div class="nav-icon">📖</div>
-      <div class="nav-label">圖鑑</div>
-    </button>
-    <button class="nav-item" id="nav-score" onclick="showPage('page-score'); setNav('score')">
-      <div class="nav-icon">🏆</div>
-      <div class="nav-label">積分</div>
-    </button>
-  </nav>
+    <p style="font-size:11px;color:var(--track-gray);text-align:center;margin-top:14px;line-height:1.7">
+      24 小時內登入，還能認領今天的旅程
+    </p>
+  </div>
 </div>
 
-<!-- ════════════════ MODALS ════════════════ -->
+<!-- ═══════════ PAGE: 地圖 ═══════════ -->
+<div id="pg-map" class="page page-content">
+  <div class="section" style="padding-bottom:6px">
+    <div class="sec-label">路線地圖</div>
+    <div class="sec-title" style="margin-bottom:0">點站查看詳情</div>
+  </div>
+  <div class="map-filter-row">
+    <button class="filter-pill active" onclick="mapFilter(this,'all')">全部路線</button>
+    <button class="filter-pill" onclick="mapFilter(this,'sea')">🌊 海線</button>
+    <button class="filter-pill" onclick="mapFilter(this,'mtn')">⛰️ 山線</button>
+    <button class="filter-pill" onclick="mapFilter(this,'east')">🌸 東部</button>
+    <button class="filter-pill" onclick="mapFilter(this,'shop')">🏪 有店家</button>
+    <button class="filter-pill" onclick="mapFilter(this,'task')">🎯 有任務</button>
+  </div>
 
-<!-- VERIFY MODAL -->
-<div class="modal-overlay" id="verify-modal" onclick="closeModal(event,'verify-modal')">
+  <div class="railway-section" id="map-sea">
+    <div class="line-heading">
+      <div class="line-color-dot" style="background:var(--sea-line)"></div>
+      <div class="line-heading-name" style="color:var(--sea-line)">海岸線</div>
+      <div class="line-heading-sub">苗栗 → 彰化</div>
+    </div>
+    <div class="stations-scroll">
+      <div class="stn-node" onclick="openStnModal('談文','海線',true,'🏖️','談文站位於苗栗縣，是海線最著名的浪漫小站。日落時分，從月台就能遠眺台灣海峽，是攝影愛好者的聖地。站旁阿伯米苔目每日限量，純手工製作，錯過就等明天。','1200')">
+        <div class="stn-circle stn-current">談<div class="stn-dot"></div></div>
+        <div class="stn-label">談文</div>
+      </div>
+      <div class="stn-connector" style="background:var(--sea-line)"></div>
+      <div class="stn-node" onclick="openStnModal('大山','海線',true,'🌾','大山站周邊是苗栗著名的高麗菜產地。每年秋冬，翠綠的高麗菜田一路延伸至海岸，是少數能近距離感受台灣農村風光的小站。','1000')">
+        <div class="stn-circle stn-unlocked">大<div class="stn-dot"></div></div>
+        <div class="stn-label">大山</div>
+      </div>
+      <div class="stn-connector" style="background:var(--sea-line)"></div>
+      <div class="stn-node" onclick="openStnModal('新埔','海線',false,'🐟','新埔站距離海岸步行僅需 10 分鐘。漁港旁的炸物攤從清晨就開始營業，現炸白帶魚是在地人的早餐。本站首次到站可解鎖限定任務。','900')">
+        <div class="stn-circle stn-locked">新</div>
+        <div class="stn-label">新埔</div>
+      </div>
+      <div class="stn-connector" style="background:var(--sea-line)"></div>
+      <div class="stn-node" onclick="openStnModal('龍港','海線',false,'🦀','龍港站舊名「大甲溪口」，是台灣海線最小的招呼站之一。站內保留日治時代的木造候車椅，站外就是著名的螃蟹產地。','800')">
+        <div class="stn-circle stn-locked">龍</div>
+        <div class="stn-label">龍港</div>
+      </div>
+      <div class="stn-connector" style="background:var(--sea-line)"></div>
+      <div class="stn-node" onclick="openStnModal('白沙屯','海線',false,'🎪','白沙屯是每年媽祖進香的重要廟宇所在地。農曆年後的進香季，大批信徒從各地湧入。站旁的廟口小吃從日出開賣到深夜。','1500')">
+        <div class="stn-circle stn-locked">白</div>
+        <div class="stn-label">白沙屯</div>
+      </div>
+      <div class="stn-connector" style="background:var(--sea-line)"></div>
+      <div class="stn-node" onclick="openStnModal('通霄','海線',false,'🏄','通霄站距離通霄神通廟與海水浴場僅 5 分鐘車程。夏季是衝浪客的天堂，冬天則以溫泉聞名。','700')">
+        <div class="stn-circle stn-locked">通</div>
+        <div class="stn-label">通霄</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="railway-section" id="map-mtn">
+    <div class="line-heading">
+      <div class="line-color-dot" style="background:var(--mountain-line)"></div>
+      <div class="line-heading-name" style="color:var(--mountain-line)">山線</div>
+      <div class="line-heading-sub">台中 → 苗栗</div>
+    </div>
+    <div class="stations-scroll">
+      <div class="stn-node" onclick="openStnModal('三義','山線',true,'🪵','三義是台灣最著名的木雕藝術重鎮。老街上百年以上的木雕工坊林立，每件作品都是師傅數十年的功力結晶。火車站本身也是日治時代的歷史建築。','1000')">
+        <div class="stn-circle stn-unlocked">三<div class="stn-dot"></div></div>
+        <div class="stn-label">三義</div>
+      </div>
+      <div class="stn-connector" style="background:var(--mountain-line)"></div>
+      <div class="stn-node" onclick="openStnModal('泰安','山線',false,'🌿','泰安舊站是台灣保存最完整的日治時代鐵道站房之一，廢站後成為熱門拍照景點。','1100')">
+        <div class="stn-circle stn-locked">泰</div><div class="stn-label">泰安</div>
+      </div>
+      <div class="stn-connector" style="background:var(--mountain-line)"></div>
+      <div class="stn-node" onclick="openStnModal('后里','山線',false,'🌷','后里是台灣最大的花卉產地之一，也是馬術運動的重鎮。每年春天的花卉博覽會吸引數十萬人造訪。','750')">
+        <div class="stn-circle stn-locked">后</div><div class="stn-label">后里</div>
+      </div>
+      <div class="stn-connector" style="background:var(--mountain-line)"></div>
+      <div class="stn-node" onclick="openStnModal('豐原','山線',false,'🎋','豐原是台中地區的文化重鎮，廟東夜市是台灣最有名的古早味夜市之一。','600')">
+        <div class="stn-circle stn-locked">豐</div><div class="stn-label">豐原</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="railway-section" id="map-east">
+    <div class="line-heading">
+      <div class="line-color-dot" style="background:var(--east-line)"></div>
+      <div class="line-heading-name" style="color:var(--east-line)">東部幹線</div>
+      <div class="line-heading-sub">花蓮 → 台東</div>
+    </div>
+    <div class="stations-scroll">
+      <div class="stn-node" onclick="openStnModal('鳳林','東部幹線',false,'🌽','鳳林是花東縱谷最重要的客家聚落。鎮上保留著完整的客家夥房建築群，菸樓是最具代表性的地景。','1300')">
+        <div class="stn-circle stn-locked">鳳</div><div class="stn-label">鳳林</div>
+      </div>
+      <div class="stn-connector" style="background:var(--east-line)"></div>
+      <div class="stn-node" onclick="openStnModal('光復','東部幹線',false,'🌾','光復糖廠是花東最受歡迎的觀光景點，日治時代的製糖設備被完整保存下來。','900')">
+        <div class="stn-circle stn-locked">光</div><div class="stn-label">光復</div>
+      </div>
+      <div class="stn-connector" style="background:var(--east-line)"></div>
+      <div class="stn-node" onclick="openStnModal('瑞穗','東部幹線',false,'🥭','瑞穗以牧場與溫泉聞名全台，瑞穗牛奶更是台灣品質最受肯定的鮮乳之一。','800')">
+        <div class="stn-circle stn-locked">瑞</div><div class="stn-label">瑞穗</div>
+      </div>
+      <div class="stn-connector" style="background:var(--east-line)"></div>
+      <div class="stn-node" onclick="openStnModal('玉里','東部幹線',false,'🍚','玉里是花東縱谷的中心，以玉里麵聞名全台。','1000')">
+        <div class="stn-circle stn-locked">玉</div><div class="stn-label">玉里</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-challenge" onclick="toast('🗺️ 海線 3 連解路線已加入追蹤！','ok')">
+    <span style="font-size:24px">🌊</span>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--brown-dark)">今日推薦：海線小站 3 連解</div>
+      <div style="font-size:11px;color:var(--brown-mid)">談文 → 大山 → 新埔｜完成再拿 +2000 積分</div>
+    </div>
+    <span style="margin-left:auto;font-size:18px;color:var(--orange)">＋</span>
+  </div>
+  <div style="height:20px"></div>
+</div>
+
+<!-- ═══════════ PAGE: 圖鑑 ═══════════ -->
+<div id="pg-catalog" class="page page-content">
+  <div class="zukan-header">
+    <div class="zukan-header-title">我的車站圖鑑</div>
+    <div class="zukan-header-sub">出站就開了，收藏你走過的每一站</div>
+    <div class="zukan-progress-bar-wrap">
+      <div class="zukan-progress-fill" id="zukan-fill" style="width:18%"></div>
+    </div>
+    <div class="zukan-count" id="zukan-count">已收集 3 / 16 站</div>
+  </div>
+
+  <div class="zukan-filter-row">
+    <button class="filter-pill active" onclick="zukanFilter(this,'all')">全部</button>
+    <button class="filter-pill" onclick="zukanFilter(this,'unlocked')">已解鎖</button>
+    <button class="filter-pill" onclick="zukanFilter(this,'locked')">未解鎖</button>
+    <button class="filter-pill" onclick="zukanFilter(this,'sea')">海線</button>
+    <button class="filter-pill" onclick="zukanFilter(this,'mtn')">山線</button>
+  </div>
+
+  <div class="zukan-grid" id="zukan-grid"></div>
+</div>
+
+<!-- ═══════════ PAGE: 積分排行 ═══════════ -->
+<div id="pg-score" class="page page-content">
+  <div class="score-hero">
+    <div class="score-label">活動積分</div>
+    <div class="score-big">12,800</div>
+    <div class="score-rank-line">目前排名 <strong>#28</strong>｜差 <strong style="color:var(--orange-light)">900</strong> 分追上前一名</div>
+  </div>
+  <div class="score-cards">
+    <div class="score-card">
+      <div class="sc-val sc-orange">NT$30</div>
+      <div class="sc-label">今日可用回饋</div>
+      <div class="sc-sub" style="color:var(--red)">⏰ 30 天後到期</div>
+    </div>
+    <div class="score-card">
+      <div class="sc-val sc-green">3</div>
+      <div class="sc-label">已解鎖車站</div>
+      <div class="sc-sub">海線 2・山線 1</div>
+    </div>
+    <div class="score-card">
+      <div class="sc-val sc-teal">248</div>
+      <div class="sc-label">台鐵點數</div>
+      <div class="sc-sub"><span style="color:var(--teal);font-size:10px;cursor:pointer" onclick="toast('🔗 前往台鐵會員頁','warn')">前往會員頁 →</span></div>
+    </div>
+    <div class="score-card">
+      <div class="sc-val sc-gold">2</div>
+      <div class="sc-label">任務章戳</div>
+      <div class="sc-sub">已完成 2 個</div>
+    </div>
+  </div>
+  <div class="points-explainer">
+    💡 <strong>活動積分</strong>拿來衝排行 · <strong style="color:var(--orange)">今日可用回饋</strong>拿來店家折抵（30 天有效） · <strong style="color:var(--teal)">台鐵點數</strong>是你的會員點數，不和排行互算
+  </div>
+
+  <div class="lb-tabs">
+    <button class="lb-tab active" onclick="lbTab(this,'total')">總排名</button>
+    <button class="lb-tab" onclick="lbTab(this,'small')">小站排名</button>
+    <button class="lb-tab" onclick="lbTab(this,'route')">路線排名</button>
+  </div>
+
+  <div class="lb-item">
+    <div class="lb-rank rank-1">1</div>
+    <div class="lb-av" style="background:linear-gradient(135deg,#C9A227,#F0C040)">🏆</div>
+    <div class="lb-name-wrap"><div class="lb-name">玉米彩虹🌈</div><div class="lb-stns">28 站解鎖</div></div>
+    <div class="lb-score">56,200</div>
+  </div>
+  <div class="lb-item">
+    <div class="lb-rank rank-2">2</div>
+    <div class="lb-av" style="background:linear-gradient(135deg,#7B8D9E,#9AABB8)">🥈</div>
+    <div class="lb-name-wrap"><div class="lb-name">週末鐵道控</div><div class="lb-stns">24 站解鎖</div></div>
+    <div class="lb-score">48,700</div>
+  </div>
+  <div class="lb-item">
+    <div class="lb-rank rank-3">3</div>
+    <div class="lb-av" style="background:linear-gradient(135deg,#B87333,#D4935A)">🥉</div>
+    <div class="lb-name-wrap"><div class="lb-name">鐵路便當人生</div><div class="lb-stns">21 站解鎖</div></div>
+    <div class="lb-score">41,100</div>
+  </div>
+  <div class="lb-item">
+    <div class="lb-rank">4</div>
+    <div class="lb-av" style="background:linear-gradient(135deg,#3A8FA8,#5AAFCA)">🚂</div>
+    <div class="lb-name-wrap"><div class="lb-name">藍色列車迷</div><div class="lb-stns">18 站解鎖</div></div>
+    <div class="lb-score">37,500</div>
+  </div>
+  <div class="lb-item">
+    <div class="lb-rank">5</div>
+    <div class="lb-av" style="background:linear-gradient(135deg,#7B5EA0,#9B7EC0)">⛰️</div>
+    <div class="lb-name-wrap"><div class="lb-name">山線征服者</div><div class="lb-stns">15 站解鎖</div></div>
+    <div class="lb-score">31,200</div>
+  </div>
+  <div style="padding:8px 18px;font-size:11px;color:var(--track-gray);text-align:center;border-bottom:1px solid rgba(196,137,90,0.15)">··· 第 6–27 名 ···</div>
+  <div class="lb-item me-row">
+    <div class="lb-rank" style="color:var(--orange)">28</div>
+    <div class="lb-av" style="background:linear-gradient(135deg,var(--tra-blue),var(--sea-line))">你</div>
+    <div class="lb-name-wrap"><div class="lb-name" style="color:var(--orange)">我 (旅人小明)</div><div class="lb-stns">3 站解鎖</div></div>
+    <div class="lb-score">12,800</div>
+  </div>
+
+  <div class="section" style="padding-bottom:8px">
+    <div class="sec-label" style="margin-top:8px">加分紀錄</div>
+    <div class="sec-title">最近動態</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--sea-line)"></div>
+    <div class="act-text"><strong>談文站</strong> 首次到站解鎖</div>
+    <div class="act-time">07/14</div>
+    <div class="act-val" style="color:var(--gold)">+1200</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--green)"></div>
+    <div class="act-text"><strong>限定任務</strong> 談文月台夕陽照 完成</div>
+    <div class="act-time">07/14</div>
+    <div class="act-val" style="color:var(--gold)">+1000</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--sea-line)"></div>
+    <div class="act-text"><strong>大山站</strong> 首次到站解鎖</div>
+    <div class="act-time">06/28</div>
+    <div class="act-val" style="color:var(--gold)">+1000</div>
+  </div>
+  <div class="activity-row">
+    <div class="act-dot" style="background:var(--mountain-line)"></div>
+    <div class="act-text"><strong>三義站</strong> 首次到站解鎖</div>
+    <div class="act-time">05/11</div>
+    <div class="act-val" style="color:var(--gold)">+1000</div>
+  </div>
+  <div style="height:20px"></div>
+</div>
+
+<!-- ═══════════ PAGE: 店家 POS ═══════════ -->
+<div id="pg-pos" class="page page-content">
+  <div class="pos-topbar">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div class="pos-topbar-title">🏪 店家掃碼結帳</div>
+        <div class="pos-merchant-name">阿伯米苔目 · 談文站</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4)">今日核銷</div>
+        <div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--green-light)" id="pos-count">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pos-scan-area" id="pos-scan-zone" onclick="posScan()">
+    <div class="pos-corner tl"></div><div class="pos-corner tr"></div>
+    <div class="pos-corner bl"></div><div class="pos-corner br"></div>
+    <div class="pos-scan-icon">📷</div>
+    <div class="pos-scan-hint">點擊模擬掃描旅客活動碼</div>
+    <div class="pos-scan-sub">本碼僅限本次交易使用</div>
+  </div>
+
+  <div class="pos-verified-bar" id="pos-verified-bar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:22px">✅</span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--green)">活動碼有效</div>
+        <div style="font-size:11px;color:var(--brown-mid)">談文站 · 剩餘 <span id="pos-countdown" style="font-family:'Space Mono',monospace;font-weight:700;color:var(--orange)">04:58</span></div>
+      </div>
+      <div style="margin-left:auto;font-size:10px;color:var(--track-gray)">⚠️ 不顯示旅客個資</div>
+    </div>
+  </div>
+
+  <div class="pos-amount-wrap" id="pos-amt-wrap" style="display:none">
+    <div class="pos-amount-label">消費金額（新台幣）</div>
+    <input type="number" class="pos-amount-input" id="pos-amt" placeholder="0" oninput="posCalc(this.value)" min="0">
+  </div>
+
+  <div class="pos-quote" id="pos-quote">
+    <div class="pos-quote-row"><span class="pq-label">原始消費金額</span><span class="pq-green" id="pq-basket">NT$0</span></div>
+    <div class="pos-quote-row"><span class="pq-label">活動回饋折抵</span><span class="pq-red" id="pq-disc">-NT$0</span></div>
+    <div class="pos-quote-row total"><span class="pq-label">旅客實付</span><span class="pq-gold" id="pq-total">NT$0</span></div>
+  </div>
+
+  <button class="pos-confirm-btn" id="pos-confirm-btn" onclick="posConfirm()">✅ 確認交易</button>
+
+  <div class="pos-success" id="pos-success">
+    <div class="pos-success-icon">🎉</div>
+    <div class="pos-success-title">交易成功！</div>
+    <div class="pos-txid" id="pos-txid">TX2026-XXXXXX</div>
+    <div style="font-size:12px;color:var(--brown-mid)">已加入本週結算批次</div>
+    <button class="pos-next-btn" onclick="posReset()">繼續下一筆</button>
+  </div>
+
+  <div class="report-section">
+    <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:var(--brown-dark);margin-bottom:12px">對帳報表</div>
+    <div class="report-card">
+      <div class="report-card-head"><span class="report-card-title">本週結算預估 (W28)</span><span class="badge-pending">待撥款</span></div>
+      <div class="rr"><span class="rr-label">成功交易筆數</span><span class="rr-val" id="rpt-count">0 筆</span></div>
+      <div class="rr"><span class="rr-label">活動交易總客單</span><span class="rr-val" id="rpt-basket">NT$0</span></div>
+      <div class="rr"><span class="rr-label">活動折抵總額</span><span class="rr-val" id="rpt-disc">NT$0</span></div>
+      <div class="rr"><span class="rr-label">預估應撥付</span><span class="rr-val green" id="rpt-net">NT$0</span></div>
+      <div class="rr"><span class="rr-label">爭議截止日</span><span class="rr-val" style="font-size:11px">2026/07/21</span></div>
+    </div>
+    <div class="report-card">
+      <div class="report-card-head"><span class="report-card-title">上月結算 (6 月)</span><span class="badge-paid">已撥款</span></div>
+      <div class="rr"><span class="rr-label">成功交易筆數</span><span class="rr-val">47 筆</span></div>
+      <div class="rr"><span class="rr-label">應撥付金額</span><span class="rr-val green">NT$1,410</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ BOTTOM NAV ═══════════ -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="nav('pg-home','home')">
+    <div class="nav-icon">🏠</div><div class="nav-label">首頁</div>
+  </button>
+  <button class="nav-item" id="nav-mode" onclick="nav('pg-mode','mode')">
+    <div class="nav-icon">🎫</div><div class="nav-label">參與</div>
+  </button>
+  <button class="nav-item" id="nav-map" onclick="nav('pg-map','map')">
+    <div class="nav-icon">🗺️</div><div class="nav-label">地圖</div>
+  </button>
+  <button class="nav-item" id="nav-catalog" onclick="nav('pg-catalog','catalog')">
+    <div class="nav-icon">📖</div><div class="nav-label">圖鑑</div>
+  </button>
+  <button class="nav-item" id="nav-score" onclick="nav('pg-score','score')">
+    <div class="nav-icon">🏆</div><div class="nav-label">積分</div>
+  </button>
+</nav>
+</div><!-- /#app -->
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- VERIFY -->
+<div class="modal-overlay" id="modal-verify" onclick="closeModal(event,'modal-verify')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-content">
+    <div class="modal-inner">
       <div class="modal-title">🎫 驗證到站</div>
-      <div class="modal-sub">請選擇你的票券類型</div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-        <button style="padding:14px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-primary);cursor:pointer;font-size:13px;font-family:'Noto Sans TC',sans-serif;transition:all 0.2s"
-          onmouseover="this.style.borderColor='var(--sea-line)'" onmouseout="this.style.borderColor='var(--border)'"
-          onclick="verifyTicket('電子票證/TPASS')">
-          💳 電子票證<br><span style="font-size:10px;color:var(--text-secondary)">TPASS / 悠遊卡</span>
-        </button>
-        <button style="padding:14px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-primary);cursor:pointer;font-size:13px;font-family:'Noto Sans TC',sans-serif;transition:all 0.2s"
-          onmouseover="this.style.borderColor='var(--accent-gold)'" onmouseout="this.style.borderColor='var(--border)'"
-          onclick="verifyTicket('行動票證')">
-          📱 行動票證<br><span style="font-size:10px;color:var(--text-secondary)">e 訂通票券</span>
-        </button>
-        <button style="padding:14px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-primary);cursor:pointer;font-size:13px;font-family:'Noto Sans TC',sans-serif;transition:all 0.2s"
-          onmouseover="this.style.borderColor='var(--mountain-line)'" onmouseout="this.style.borderColor='var(--border)'"
-          onclick="verifyTicket('紙本票')">
-          🎟️ 紙本票<br><span style="font-size:10px;color:var(--text-secondary)">一般車票</span>
-        </button>
-        <button style="padding:14px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-primary);cursor:pointer;font-size:13px;font-family:'Noto Sans TC',sans-serif;transition:all 0.2s"
-          onmouseover="this.style.borderColor='var(--east-line)'" onmouseout="this.style.borderColor='var(--border)'"
-          onclick="showToast('🔧 補登申請頁 – 開發中', 'info'); closeModalById('verify-modal')">
-          🔧 需要補登<br><span style="font-size:10px;color:var(--text-secondary)">漏打卡申請</span>
-        </button>
+      <div class="modal-sub">選擇你的票券類型</div>
+      <div id="verify-step1">
+        <div class="ticket-type-grid">
+          <button class="ticket-type-btn" onclick="verifyTicket('電子票證/TPASS')">💳 電子票證<br><small style="color:var(--track-gray)">TPASS / 悠遊卡</small></button>
+          <button class="ticket-type-btn" onclick="verifyTicket('行動票證')">📱 行動票證<br><small style="color:var(--track-gray)">e 訂通票券</small></button>
+          <button class="ticket-type-btn" onclick="verifyTicket('紙本票')">🎟️ 紙本票<br><small style="color:var(--track-gray)">一般車票</small></button>
+          <button class="ticket-type-btn" onclick="closeModalId('modal-verify');toast('🔧 補登頁開發中','warn')">🔧 需要補登<br><small style="color:var(--track-gray)">漏打卡申請</small></button>
+        </div>
       </div>
-
-      <!-- QR TOKEN (hidden until verified) -->
-      <div id="qr-section" style="display:none;text-align:center">
-        <div class="qr-display"><div class="qr-inner"></div></div>
-        <div class="token-countdown" id="token-timer">04:59</div>
-        <div class="token-label">活動回饋碼 · 短效單次 · 綁定談文站</div>
-        <div class="token-info">
+      <div id="verify-step2" style="display:none;text-align:center">
+        <div class="qr-box"><div class="qr-grid"></div></div>
+        <div class="token-countdown" id="v-timer">04:59</div>
+        <div class="token-sublabel">活動回饋碼 · 短效單次 · 綁定談文站</div>
+        <div class="token-info-box">
           本碼僅限本次到站使用<br>
-          有效期限內到合作店家掃碼可折抵 <strong style="color:var(--accent-gold)">NT$30</strong><br>
+          有效期限內到合作店家掃碼可折抵 <strong style="color:var(--orange)">NT$30</strong><br>
           超時失效，不重新發放
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <button class="btn-secondary" onclick="showPage('page-map'); setNav('map'); closeModalById('verify-modal')">看合作店家</button>
-          <button class="btn-primary" onclick="loginAfterVerify()">登入存入圖鑑</button>
+          <button class="btn-outline" onclick="nav('pg-map','map');closeModalId('modal-verify')">看合作店家</button>
+          <button class="btn-warm" onclick="closeModalId('modal-verify');openLogin()">登入存圖鑑</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- LOGIN MODAL -->
-<div class="modal-overlay" id="login-modal" onclick="closeModal(event,'login-modal')">
+<!-- LOGIN -->
+<div class="modal-overlay" id="modal-login" onclick="closeModal(event,'modal-login')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-content">
+    <div class="modal-inner">
       <div class="modal-title">登入台鐵會員</div>
-      <div class="modal-sub">使用 e 訂通帳號登入，解鎖完整遊戲體驗</div>
-      <div class="login-form" style="padding:0">
-        <div class="login-field">
-          <label>會員帳號 / 手機號碼</label>
-          <input type="text" class="login-input" id="login-id" placeholder="請輸入帳號" value="test@example.com">
-        </div>
-        <div class="login-field">
-          <label>密碼</label>
-          <input type="password" class="login-input" placeholder="請輸入密碼" value="••••••••">
-        </div>
-        <button class="verify-btn" style="margin-bottom:10px" onclick="doLogin()">登入</button>
-        <button class="btn-secondary" style="width:100%;padding:12px;border-radius:var(--radius-sm)" onclick="closeModalById('login-modal')">
-          先不登入，繼續免登入模式
-        </button>
-        <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:12px;line-height:1.7">
-          登入後本次驗證紀錄將自動存入圖鑑<br>
-          先拿回饋，喜歡再登入
-        </p>
+      <div class="modal-sub">使用 e 訂通帳號，解鎖完整遊戲體驗</div>
+      <div class="login-field">
+        <label class="login-label">帳號 / 手機號碼</label>
+        <input type="text" class="login-input" placeholder="請輸入帳號" value="test@example.com">
       </div>
+      <div class="login-field">
+        <label class="login-label">密碼</label>
+        <input type="password" class="login-input" placeholder="請輸入密碼" value="••••••••">
+      </div>
+      <button class="verify-cta" onclick="doLogin()">登入</button>
+      <button class="btn-outline" style="width:100%;margin-top:10px;padding:12px;border-radius:999px" onclick="closeModalId('modal-login')">先不登入</button>
+      <p style="font-size:11px;color:var(--track-gray);text-align:center;margin-top:12px;line-height:1.7">先拿回饋，喜歡再登入<br>24 小時內登入，還能認領今天旅程</p>
     </div>
   </div>
 </div>
 
-<!-- STATION DETAIL MODAL -->
-<div class="modal-overlay" id="station-modal" onclick="closeModal(event,'station-modal')">
+<!-- STATION DETAIL -->
+<div class="modal-overlay" id="modal-stn" onclick="closeModal(event,'modal-stn')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-content">
-      <div id="station-modal-body"></div>
-    </div>
+    <div class="modal-inner" id="modal-stn-body"></div>
   </div>
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast-el"></div>
 
 <script>
-// ── STATE ──
-const state = {
+// ════════════ DATA ════════════
+const STATIONS = [
+  { id:'tanwen',  name:'談文', line:'sea',  emoji:'🏖️', bg:'linear-gradient(135deg,#0D2A4A,#1A5A8A)', unlocked:true,  tier:'zhaohu', tierLabel:'招呼站',
+    pts:1200, region:'海岸線', county:'苗栗縣',
+    desc:'談文站位於苗栗縣，是海線最著名的浪漫小站。日落時分，從月台就能遠眺台灣海峽，是攝影愛好者的聖地。站旁阿伯米苔目每日限量，純手工製作，錯過就等明天。',
+    spots:[{icon:'🌅',name:'月台落日觀景點',type:'步行 0 分鐘'},{icon:'🍵',name:'阿伯米苔目',type:'步行 3 分鐘'},{icon:'🌊',name:'談文海邊',type:'步行 8 分鐘'}],
+    task:'在談文月台拍一張夕陽照，完成即得 <strong>+1000 積分</strong>。', date:'07/14', isNew:true },
+  { id:'dashan',  name:'大山', line:'sea',  emoji:'🌾', bg:'linear-gradient(135deg,#1A3A18,#2E6B28)', unlocked:true,  tier:'zhaohu', tierLabel:'招呼站',
+    pts:1000, region:'海岸線', county:'苗栗縣',
+    desc:'大山站周邊是苗栗著名的高麗菜產地。每年秋冬，翠綠的高麗菜田一路延伸至海岸，是少數能近距離感受台灣農村風光的小站。',
+    spots:[{icon:'🥬',name:'高麗菜田',type:'步行 5 分鐘'},{icon:'🌊',name:'海岸線',type:'步行 12 分鐘'},{icon:'🚲',name:'農村腳踏車道',type:'站前出發'}],
+    task:'拍下大山站月台與高麗菜田的全景照，完成即得 <strong>+500 積分</strong>。', date:'06/28', isNew:false },
+  { id:'sanyi',   name:'三義', line:'mtn', emoji:'🪵', bg:'linear-gradient(135deg,#2A1A0A,#5C3A1A)', unlocked:true,  tier:'jianyi', tierLabel:'簡易站',
+    pts:1000, region:'山線', county:'苗栗縣',
+    desc:'三義是台灣最著名的木雕藝術重鎮。老街上百年以上的木雕工坊林立，每件作品都是師傅數十年的功力結晶。火車站本身也是日治時代的歷史建築。',
+    spots:[{icon:'🪵',name:'木雕老街',type:'步行 10 分鐘'},{icon:'🏛️',name:'木雕博物館',type:'步行 15 分鐘'},{icon:'🌿',name:'龍騰斷橋',type:'步行 20 分鐘'}],
+    task:'在木雕老街買一件木雕紀念品並拍照，完成即得 <strong>+500 積分</strong>。', date:'05/11', isNew:false },
+  { id:'xinpu',   name:'新埔', line:'sea',  emoji:'🐟', bg:'linear-gradient(135deg,#0A1A3A,#1A3A6A)', unlocked:false, tier:'zhaohu', tierLabel:'招呼站', pts:900,  region:'海岸線', county:'苗栗縣', desc:'新埔站距離海岸步行僅需 10 分鐘。漁港旁的炸物攤從清晨就開始營業，現炸白帶魚是在地人的早餐。',spots:[{icon:'🐟',name:'新埔漁港',type:'步行 10 分鐘'}],task:'在新埔漁港購買現炸白帶魚，完成即得 <strong>+500 積分</strong>。', date:'', isNew:false },
+  { id:'longgang',name:'龍港', line:'sea',  emoji:'🦀', bg:'linear-gradient(135deg,#1A0A0A,#4A1A1A)', unlocked:false, tier:'zhaohu', tierLabel:'招呼站', pts:800,  region:'海岸線', county:'苗栗縣', desc:'龍港站是台灣海線最小的招呼站之一。站內保留日治時代的木造候車椅，站外就是著名的螃蟹產地。',spots:[{icon:'🦀',name:'螃蟹產地',type:'站旁'}],task:'拍下龍港站月台的日治木造候車椅，完成即得 <strong>+500 積分</strong>。', date:'', isNew:false },
+  { id:'baishatun',name:'白沙屯', line:'sea', emoji:'🎪', bg:'linear-gradient(135deg,#1A0A2A,#4A1A6A)', unlocked:false, tier:'jianyi', tierLabel:'簡易站', pts:1500, region:'海岸線', county:'苗栗縣', desc:'白沙屯是每年媽祖進香的重要廟宇所在地。農曆年後的進香季，大批信徒從各地湧入。站旁的廟口小吃從日出開賣到深夜。',spots:[{icon:'🛕',name:'拱天宮',type:'步行 5 分鐘'}],task:'在拱天宮外拍一張全景照，完成即得 <strong>+800 積分</strong>。', date:'', isNew:false },
+  { id:'tai-an', name:'泰安', line:'mtn', emoji:'🌿', bg:'linear-gradient(135deg,#0A1A0A,#1A3A1A)', unlocked:false, tier:'zhaohu', tierLabel:'招呼站', pts:1100, region:'山線', county:'台中市', desc:'泰安舊站是台灣保存最完整的日治時代鐵道站房之一，廢站後成為熱門拍照景點。',spots:[{icon:'🏛️',name:'泰安舊站',type:'步行 10 分鐘'}],task:'在泰安舊站拍一張復古站房照，完成即得 <strong>+600 積分</strong>。', date:'', isNew:false },
+  { id:'hori',   name:'后里', line:'mtn', emoji:'🌷', bg:'linear-gradient(135deg,#1A0A1A,#4A1A4A)', unlocked:false, tier:'jianyi', tierLabel:'簡易站', pts:750, region:'山線', county:'台中市', desc:'后里是台灣最大的花卉產地之一，也是馬術運動的重鎮。每年春天的花卉博覽會吸引數十萬人造訪。',spots:[{icon:'🌹',name:'花卉農場',type:'步行 15 分鐘'}],task:'在花卉農場拍一束鮮花，完成即得 <strong>+400 積分</strong>。', date:'', isNew:false },
+  { id:'fengling',name:'鳳林', line:'east',emoji:'🌽', bg:'linear-gradient(135deg,#1A1A0A,#4A4A1A)', unlocked:false, tier:'jianyi', tierLabel:'簡易站', pts:1300, region:'台東線', county:'花蓮縣', desc:'鳳林是花東縱谷最重要的客家聚落。鎮上保留著完整的客家夥房建築群，菸樓是最具代表性的地景。',spots:[{icon:'🏠',name:'客家夥房',type:'步行 5 分鐘'}],task:'在菸樓前拍照，完成即得 <strong>+700 積分</strong>。', date:'', isNew:false },
+  { id:'guangfu', name:'光復', line:'east',emoji:'🌾', bg:'linear-gradient(135deg,#0A1A0A,#2A4A2A)', unlocked:false, tier:'jianyi', tierLabel:'簡易站', pts:900, region:'台東線', county:'花蓮縣', desc:'光復糖廠是花東最受歡迎的觀光景點，日治時代的製糖設備被完整保存下來。',spots:[{icon:'🏭',name:'光復糖廠',type:'步行 5 分鐘'},{icon:'🍦',name:'甘蔗冰淇淋',type:'糖廠內'}],task:'在光復糖廠購買甘蔗冰淇淋並拍照，完成即得 <strong>+500 積分</strong>。', date:'', isNew:false },
+];
+
+// ════════════ STATE ════════════
+let S = {
   loggedIn: false,
   userName: '旅人小明',
-  currentPage: 'page-home',
+  tokenSec: 299,
+  tokenTimer: null,
   posVerified: false,
-  posBasket: 0,
-  posDiscount: 30,
-  posTxCount: 0,
-  posTotalBasket: 0,
-  posTotalDiscount: 0,
-  tokenInterval: null,
-  countdownInterval: null,
-  tokenSeconds: 299,
-  countdownSeconds: 298
+  posCountdown: null,
+  posCountSec: 298,
+  posTxCount: 0, posTotalBasket: 0, posTotalDisc: 0,
+  zukanFilter: 'all',
 };
 
-// ── NAVIGATION ──
-function showPage(pageId) {
+// ════════════ NAVIGATION ════════════
+function nav(pageId, navKey) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
-  state.currentPage = pageId;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('nav-' + navKey);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+function navPOS() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pg-pos').classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   window.scrollTo(0, 0);
 }
 
-function setNav(key) {
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  const el = document.getElementById('nav-' + key);
-  if (el) el.classList.add('active');
-  // Special: POS has no nav item
+// ════════════ TOAST ════════════
+let _toastT;
+function toast(msg, type = '') {
+  const el = document.getElementById('toast-el');
+  clearTimeout(_toastT);
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  el.classList.add('show');
+  _toastT = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-// ── TOAST ──
-let toastTimeout;
-function showToast(msg, type = 'info') {
-  const t = document.getElementById('toast');
-  clearTimeout(toastTimeout);
-  t.className = 'toast ' + type;
-  t.innerHTML = msg;
-  t.classList.add('show');
-  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+// ════════════ LOGIN ════════════
+function openLogin() {
+  if (S.loggedIn) { toast('✅ 您已登入：' + S.userName, 'ok'); return; }
+  document.getElementById('modal-login').classList.add('open');
 }
-
-// ── LOGIN ──
-function openLoginModal() {
-  if (state.loggedIn) {
-    showToast('✅ 您已登入：' + state.userName, 'success');
-    return;
-  }
-  document.getElementById('login-modal').classList.add('open');
-}
-
 function doLogin() {
-  state.loggedIn = true;
-  closeModalById('login-modal');
-  // Update UI
-  const area = document.getElementById('topbar-user-area');
-  area.innerHTML = `<div class="avatar" onclick="showToast('👤 ${state.userName}', 'info')" style="cursor:pointer">明</div>`;
-  showToast('🎉 歡迎回來，' + state.userName + '！已開啟完整遊戲模式', 'success');
-  // Unlock catalog tab effect
-  setTimeout(() => showToast('📖 圖鑑已同步，談文站、大山站、三義站已解鎖', 'success'), 2000);
+  S.loggedIn = true;
+  closeModalId('modal-login');
+  document.getElementById('topbar-right').innerHTML =
+    `<div class="avatar-pill" onclick="toast('👤 ${S.userName}','')">明</div>`;
+  toast('🎉 歡迎回來，' + S.userName + '！圖鑑已解鎖', 'ok');
+  setTimeout(() => toast('📖 談文站・大山站・三義站 已存入圖鑑', 'ok'), 1800);
 }
 
-function loginAfterVerify() {
-  closeModalById('verify-modal');
-  openLoginModal();
+// ════════════ VERIFY ════════════
+function openVerify() {
+  document.getElementById('verify-step1').style.display = 'block';
+  document.getElementById('verify-step2').style.display = 'none';
+  clearInterval(S.tokenTimer);
+  S.tokenSec = 299;
+  document.getElementById('v-timer').textContent = '04:59';
+  document.getElementById('v-timer').style.color = 'var(--orange)';
+  document.getElementById('modal-verify').classList.add('open');
 }
-
-// ── VERIFY ──
-function openVerifyModal() {
-  const modal = document.getElementById('verify-modal');
-  modal.classList.add('open');
-  document.getElementById('qr-section').style.display = 'none';
-  // Reset timer
-  clearInterval(state.tokenInterval);
-  state.tokenSeconds = 299;
-}
-
 function verifyTicket(type) {
-  // Show loading briefly
-  showToast('⏳ 正在驗證' + type + '...', 'info');
+  toast('⏳ 驗證' + type + ' 中…', '');
   setTimeout(() => {
-    // Show QR
-    document.getElementById('qr-section').style.display = 'block';
-    showToast('✅ 驗證成功！已產生一次性活動回饋碼', 'success');
+    document.getElementById('verify-step1').style.display = 'none';
+    document.getElementById('verify-step2').style.display = 'block';
+    toast('✅ 驗證成功！已產生一次性回饋碼', 'ok');
+    if (S.loggedIn) setTimeout(() => toast('📖 談文站已解鎖至圖鑑！+1200 積分', 'ok'), 900);
     startTokenTimer();
-    // If logged in, auto-unlock station
-    if (state.loggedIn) {
-      setTimeout(() => showToast('📖 談文站已解鎖至你的圖鑑！+1200 活動積分', 'success'), 1000);
-    }
-  }, 1200);
+  }, 1100);
 }
-
 function startTokenTimer() {
-  clearInterval(state.tokenInterval);
-  state.tokenSeconds = 299;
-  updateTokenDisplay();
-  state.tokenInterval = setInterval(() => {
-    state.tokenSeconds--;
-    if (state.tokenSeconds <= 0) {
-      clearInterval(state.tokenInterval);
-      document.getElementById('token-timer').textContent = '已到期';
-      document.getElementById('token-timer').style.color = 'var(--accent-red)';
-      showToast('⏰ 活動碼已到期，請重新驗證', 'error');
+  clearInterval(S.tokenTimer);
+  S.tokenSec = 299;
+  S.tokenTimer = setInterval(() => {
+    S.tokenSec--;
+    if (S.tokenSec <= 0) {
+      clearInterval(S.tokenTimer);
+      const el = document.getElementById('v-timer');
+      if (el) { el.textContent = '已到期'; el.style.color = 'var(--red)'; }
+      toast('⏰ 活動碼已到期，請重新驗證', 'err');
     } else {
-      updateTokenDisplay();
+      const m = Math.floor(S.tokenSec/60), s = S.tokenSec%60;
+      const el = document.getElementById('v-timer');
+      if (el) el.textContent = `0${m}:${s.toString().padStart(2,'0')}`;
     }
   }, 1000);
 }
 
-function updateTokenDisplay() {
-  const m = Math.floor(state.tokenSeconds / 60);
-  const s = state.tokenSeconds % 60;
-  const el = document.getElementById('token-timer');
-  if (el) el.textContent = `0${m}:${s.toString().padStart(2,'0')}`;
-}
-
-// ── MAP ──
-function filterMap(btn, type) {
-  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+// ════════════ MAP FILTER ════════════
+function mapFilter(btn, type) {
+  document.querySelectorAll('.map-filter-row .filter-pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const lines = ['sea','mountain','east'];
-  lines.forEach(l => {
-    const el = document.getElementById('line-' + l);
-    if (el) el.style.display = (type === 'all' || type === l || type === 'shop' || type === 'task') ? 'block' : 'none';
+  const vis = { sea:'map-sea', mtn:'map-mtn', east:'map-east' };
+  ['map-sea','map-mtn','map-east'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'block';
   });
-  if (type === 'shop') showToast('🏪 顯示有合作店家的站點', 'info');
-  if (type === 'task') showToast('🎯 顯示有今日任務的站點', 'info');
-}
-
-function openStationDetail(name, line, unlocked, icon, story, pts) {
-  const modal = document.getElementById('station-modal');
-  const body = document.getElementById('station-modal-body');
-  const statusBadge = unlocked
-    ? `<div class="unlock-badge">✅ 已解鎖</div>`
-    : `<div style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--text-muted)">🔒 尚未解鎖</div>`;
-  
-  body.innerHTML = `
-    <div style="font-size:40px;text-align:center;margin-bottom:8px">${icon}</div>
-    <div class="modal-title" style="text-align:center">${name}站</div>
-    <div style="text-align:center;margin-bottom:8px">${statusBadge}</div>
-    <div class="modal-sub" style="text-align:center">${line}・首次到站 +${pts} 活動積分</div>
-    <div class="modal-section-title">站點故事</div>
-    <div class="story-text">${story}</div>
-    <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <button class="btn-secondary" style="padding:12px;border-radius:10px" onclick="closeModalById('station-modal'); showPage('page-catalog'); setNav('catalog')">查看圖鑑</button>
-      <button class="btn-primary" style="padding:12px;border-radius:10px" onclick="closeModalById('station-modal'); openVerifyModal()">驗證本站</button>
-    </div>
-  `;
-  modal.classList.add('open');
-}
-
-// ── POS ──
-let posVerifiedState = false;
-
-function simulateScan() {
-  if (posVerifiedState) return;
-  const zone = document.getElementById('scan-zone');
-  zone.style.borderColor = 'var(--accent-green)';
-  zone.innerHTML = `
-    <div class="scan-corner tl"></div><div class="scan-corner tr"></div>
-    <div class="scan-corner bl"></div><div class="scan-corner br"></div>
-    <div class="spin" style="font-size:30px">⚙️</div>
-    <div class="scan-text">驗證中…</div>
-  `;
-  
-  setTimeout(() => {
-    posVerifiedState = true;
-    zone.style.display = 'none';
-    document.getElementById('pos-verified').style.display = 'block';
-    document.getElementById('pos-amount-section').style.display = 'block';
-    document.getElementById('pos-amount').focus();
-    startPOSCountdown();
-    showToast('✅ 活動碼有效！請輸入消費金額', 'success');
-  }, 1500);
-}
-
-function startPOSCountdown() {
-  clearInterval(state.countdownInterval);
-  state.countdownSeconds = 298;
-  updatePOSCountdown();
-  state.countdownInterval = setInterval(() => {
-    state.countdownSeconds--;
-    if (state.countdownSeconds <= 0) {
-      clearInterval(state.countdownInterval);
-      document.getElementById('countdown').textContent = '已到期';
-      document.getElementById('countdown').style.color = 'var(--accent-red)';
-      showToast('⏰ 活動碼已到期！請旅客重新取得活動碼', 'error');
-    } else {
-      updatePOSCountdown();
-    }
-  }, 1000);
-}
-
-function updatePOSCountdown() {
-  const m = Math.floor(state.countdownSeconds / 60);
-  const s = state.countdownSeconds % 60;
-  const el = document.getElementById('countdown');
-  if (el) el.textContent = `0${m}:${s.toString().padStart(2,'0')}`;
-}
-
-function calcQuote(val) {
-  const basket = parseInt(val) || 0;
-  const discount = basket > 0 ? Math.min(30, basket) : 0;
-  const total = basket - discount;
-  
-  document.getElementById('q-basket').textContent = `NT$${basket}`;
-  document.getElementById('q-discount').textContent = `-NT$${discount}`;
-  document.getElementById('q-total').textContent = `NT$${total}`;
-  
-  const quoteEl = document.getElementById('pos-quote');
-  const confirmEl = document.getElementById('pos-confirm');
-  
-  if (basket > 0) {
-    quoteEl.classList.add('visible');
-    confirmEl.classList.add('visible');
-  } else {
-    quoteEl.classList.remove('visible');
-    confirmEl.classList.remove('visible');
+  if (type !== 'all' && vis[type]) {
+    ['map-sea','map-mtn','map-east'].forEach(id => {
+      if (id !== vis[type]) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
+    });
   }
-  
-  state.posBasket = basket;
-  state.posDiscount = discount;
+  if (type === 'shop') toast('🏪 顯示有合作店家的站點', '');
+  if (type === 'task') toast('🎯 顯示有今日任務的站點', '');
 }
 
-function confirmPOS() {
-  clearInterval(state.countdownInterval);
-  const txId = 'TX2026-' + Math.random().toString(36).substr(2,6).toUpperCase();
-  
-  // Update state
-  state.posTxCount++;
-  state.posTotalBasket += state.posBasket;
-  state.posTotalDiscount += state.posDiscount;
-  
-  // Hide input, show success
-  document.getElementById('pos-scan-area').style.display = 'none';
-  document.getElementById('pos-amount-section').style.display = 'none';
-  document.getElementById('pos-quote').classList.remove('visible');
-  document.getElementById('pos-confirm').classList.remove('visible');
-  document.getElementById('pos-success').classList.add('visible');
-  document.getElementById('pos-tx-id').textContent = txId;
-  
-  // Update report
-  document.getElementById('pos-today-count').textContent = state.posTxCount;
-  document.getElementById('report-tx-count').textContent = state.posTxCount + ' 筆';
-  document.getElementById('report-basket').textContent = 'NT$' + state.posTotalBasket;
-  document.getElementById('report-discount').textContent = 'NT$' + state.posTotalDiscount;
-  document.getElementById('report-net').textContent = 'NT$' + state.posTotalDiscount;
-  
-  showToast('💰 交易成功！' + txId + ' 已加入本週結算', 'success');
+// ════════════ STATION MODAL (MAP) ════════════
+function openStnModal(name, line, unlocked, emoji, desc, pts) {
+  const body = document.getElementById('modal-stn-body');
+  const badge = unlocked
+    ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:rgba(74,124,89,0.12);border:1px solid rgba(74,124,89,0.3);border-radius:999px;font-size:11px;color:var(--green)">✅ 已解鎖</span>`
+    : `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:rgba(59,35,20,0.06);border:1px solid var(--border-warm);border-radius:999px;font-size:11px;color:var(--track-gray)">🔒 尚未解鎖</span>`;
+  body.innerHTML = `
+    <div style="font-size:44px;text-align:center;margin-bottom:8px">${emoji}</div>
+    <div class="modal-title" style="text-align:center">${name}站</div>
+    <div style="text-align:center;margin:6px 0 4px">${badge}</div>
+    <div class="modal-sub" style="text-align:center">${line}・首次到站 +${pts} 活動積分</div>
+    <div class="modal-sec-label">站點故事</div>
+    <div class="story-box">${desc}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+      <button class="btn-outline" style="padding:12px;border-radius:999px" onclick="nav('pg-catalog','catalog');closeModalId('modal-stn')">查看圖鑑</button>
+      <button class="btn-warm" style="padding:12px;border-radius:999px" onclick="closeModalId('modal-stn');openVerify()">驗證本站</button>
+    </div>`;
+  document.getElementById('modal-stn').classList.add('open');
 }
 
-function resetPOS() {
-  posVerifiedState = false;
-  const zone = document.getElementById('scan-zone');
-  zone.style.display = 'flex';
-  zone.style.borderColor = 'rgba(42,157,92,0.4)';
-  zone.innerHTML = `
-    <div class="scan-corner tl"></div><div class="scan-corner tr"></div>
-    <div class="scan-corner bl"></div><div class="scan-corner br"></div>
-    <div class="scan-icon">📷</div>
-    <div class="scan-text">點擊模擬掃描旅客活動碼</div>
-    <div style="font-size:11px;color:var(--text-muted)">本碼僅限本次交易使用</div>
-  `;
-  document.getElementById('pos-verified').style.display = 'none';
-  document.getElementById('pos-amount-section').style.display = 'none';
-  document.getElementById('pos-amount').value = '';
-  document.getElementById('pos-quote').classList.remove('visible');
-  document.getElementById('pos-confirm').classList.remove('visible');
-  document.getElementById('pos-success').classList.remove('visible');
-  document.getElementById('pos-scan-area').style.display = 'block';
+// ════════════ ZUKAN ════════════
+const ZUKAN_LINE_MAP = { sea:'海線', mtn:'山線', east:'東部' };
+function zukanFilter(btn, type) {
+  document.querySelectorAll('.zukan-filter-row .filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  S.zukanFilter = type;
+  renderZukan();
 }
+function renderZukan() {
+  const grid = document.getElementById('zukan-grid');
+  grid.innerHTML = '';
+  const filtered = STATIONS.filter(s => {
+    if (S.zukanFilter === 'all') return true;
+    if (S.zukanFilter === 'unlocked') return s.unlocked;
+    if (S.zukanFilter === 'locked') return !s.unlocked;
+    return s.line === S.zukanFilter;
+  });
+  filtered.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'zukan-card' + (s.unlocked ? '' : ' locked');
+    card.innerHTML = `
+      ${s.isNew && s.unlocked ? '<div class="zukan-new">NEW</div>' : ''}
+      <div class="zukan-card-art" style="background:${s.bg}">${s.unlocked ? s.emoji : '❓'}</div>
+      <div class="zukan-card-body">
+        <div class="zukan-card-body-inner">
+          <div class="zukan-card-name">${s.unlocked ? s.name : '???'}</div>
+          <div><span class="zukan-card-tier tier-${s.tier}">${s.tierLabel}</span></div>
+          ${s.unlocked && s.date ? `<div class="zukan-card-date">${s.date}</div>` : ''}
+        </div>
+      </div>
+      ${!s.unlocked ? '<div class="zukan-lock-overlay">🔒</div>' : ''}`;
+    if (s.unlocked) card.addEventListener('click', () => openZukanDetail(s));
+    grid.appendChild(card);
+  });
+}
+function openZukanDetail(s) {
+  const spotsHtml = s.spots.map(sp =>
+    `<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--warm-white);border:1px solid var(--border-warm);border-radius:10px;margin-bottom:7px">
+      <span style="font-size:20px">${sp.icon}</span>
+      <div><div style="font-size:13px;font-weight:600;color:var(--brown-dark)">${sp.name}</div><div style="font-size:10px;color:var(--track-gray)">${sp.type}</div></div>
+    </div>`).join('');
+  const body = document.getElementById('modal-stn-body');
+  body.innerHTML = `
+    <div style="height:80px;background:${s.bg};border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:14px">${s.emoji}</div>
+    <div class="modal-title">${s.name}站</div>
+    <div style="display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap">
+      <span style="padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(74,124,89,0.12);color:var(--green)">✅ 已解鎖 ${s.date}</span>
+      <span class="zukan-card-tier tier-${s.tier}" style="padding:3px 10px;border-radius:999px;font-size:10px">${s.tierLabel}</span>
+      <span style="padding:3px 10px;border-radius:999px;font-size:10px;background:rgba(212,160,23,0.1);color:var(--gold);font-weight:700">${s.region}</span>
+    </div>
+    <div class="modal-sec-label">站點故事</div>
+    <div class="story-box">${s.desc}</div>
+    <div class="modal-sec-label">周邊景點</div>
+    ${spotsHtml}
+    <div class="modal-sec-label">限定任務</div>
+    <div style="padding:11px 14px;background:rgba(232,98,42,0.06);border:1px solid rgba(232,98,42,0.2);border-radius:var(--radius-sm);font-size:13px;color:var(--brown-mid);line-height:1.7">${s.task}</div>`;
+  document.getElementById('modal-stn').classList.add('open');
+}
+renderZukan();
 
-// ── LEADERBOARD TABS ──
-function switchTab(btn, type) {
+// ════════════ LEADERBOARD TAB ════════════
+function lbTab(btn, type) {
   document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  const msgs = {
-    total: '🏆 顯示全活動總排名',
-    small: '🏡 顯示小站專屬排名（鼓勵分散探索）',
-    route: '🛤️ 顯示路線完成排名'
-  };
-  showToast(msgs[type] || '', 'info');
+  const msgs = { total:'🏆 全活動總排名', small:'🏡 小站專屬排名（鼓勵分散探索）', route:'🛤️ 路線完成排名' };
+  toast(msgs[type] || '', '');
 }
 
-// ── MODAL ──
-function closeModal(event, modalId) {
-  if (event.target === document.getElementById(modalId)) {
-    closeModalById(modalId);
-  }
+// ════════════ POS ════════════
+function posScan() {
+  if (S.posVerified) return;
+  const zone = document.getElementById('pos-scan-zone');
+  zone.innerHTML = `<div class="pos-corner tl"></div><div class="pos-corner tr"></div><div class="pos-corner bl"></div><div class="pos-corner br"></div><div class="spin-anim" style="font-size:30px">⚙️</div><div class="pos-scan-hint">驗證中…</div>`;
+  setTimeout(() => {
+    S.posVerified = true;
+    zone.style.display = 'none';
+    document.getElementById('pos-verified-bar').style.display = 'block';
+    document.getElementById('pos-amt-wrap').style.display = 'block';
+    document.getElementById('pos-amt').focus();
+    startPosCountdown();
+    toast('✅ 活動碼有效！請輸入消費金額', 'ok');
+  }, 1400);
+}
+function startPosCountdown() {
+  clearInterval(S.posCountdown);
+  S.posCountSec = 298;
+  updatePosCountdown();
+  S.posCountdown = setInterval(() => {
+    S.posCountSec--;
+    if (S.posCountSec <= 0) {
+      clearInterval(S.posCountdown);
+      const el = document.getElementById('pos-countdown');
+      if (el) { el.textContent='已到期'; el.style.color='var(--red)'; }
+      toast('⏰ 活動碼已到期！請旅客重新取得活動碼', 'err');
+    } else updatePosCountdown();
+  }, 1000);
+}
+function updatePosCountdown() {
+  const m = Math.floor(S.posCountSec/60), s = S.posCountSec%60;
+  const el = document.getElementById('pos-countdown');
+  if (el) el.textContent = `0${m}:${s.toString().padStart(2,'0')}`;
+}
+function posCalc(val) {
+  const basket = parseInt(val)||0;
+  const disc = basket > 0 ? Math.min(30, basket) : 0;
+  const total = basket - disc;
+  document.getElementById('pq-basket').textContent = `NT$${basket}`;
+  document.getElementById('pq-disc').textContent = `-NT$${disc}`;
+  document.getElementById('pq-total').textContent = `NT$${total}`;
+  const showQuote = basket > 0;
+  document.getElementById('pos-quote').style.display = showQuote ? 'block' : 'none';
+  document.getElementById('pos-confirm-btn').style.display = showQuote ? 'block' : 'none';
+  S._posBasket = basket; S._posDisc = disc;
+}
+function posConfirm() {
+  clearInterval(S.posCountdown);
+  const txId = 'TX2026-' + Math.random().toString(36).substr(2,6).toUpperCase();
+  S.posTxCount++; S.posTotalBasket += (S._posBasket||0); S.posTotalDisc += (S._posDisc||0);
+  document.getElementById('pos-scan-zone').style.display = 'none';
+  document.getElementById('pos-verified-bar').style.display = 'none';
+  document.getElementById('pos-amt-wrap').style.display = 'none';
+  document.getElementById('pos-quote').style.display = 'none';
+  document.getElementById('pos-confirm-btn').style.display = 'none';
+  document.getElementById('pos-success').style.display = 'block';
+  document.getElementById('pos-txid').textContent = txId;
+  document.getElementById('pos-count').textContent = S.posTxCount;
+  document.getElementById('rpt-count').textContent = S.posTxCount + ' 筆';
+  document.getElementById('rpt-basket').textContent = 'NT$' + S.posTotalBasket;
+  document.getElementById('rpt-disc').textContent = 'NT$' + S.posTotalDisc;
+  document.getElementById('rpt-net').textContent = 'NT$' + S.posTotalDisc;
+  toast('💰 ' + txId + ' 已加入本週結算', 'ok');
+}
+function posReset() {
+  S.posVerified = false;
+  const zone = document.getElementById('pos-scan-zone');
+  zone.style.display = 'flex';
+  zone.innerHTML = `<div class="pos-corner tl"></div><div class="pos-corner tr"></div><div class="pos-corner bl"></div><div class="pos-corner br"></div><div class="pos-scan-icon">📷</div><div class="pos-scan-hint">點擊模擬掃描旅客活動碼</div><div class="pos-scan-sub">本碼僅限本次交易使用</div>`;
+  document.getElementById('pos-verified-bar').style.display = 'none';
+  document.getElementById('pos-amt-wrap').style.display = 'none';
+  document.getElementById('pos-amt').value = '';
+  document.getElementById('pos-quote').style.display = 'none';
+  document.getElementById('pos-confirm-btn').style.display = 'none';
+  document.getElementById('pos-success').style.display = 'none';
 }
 
-function closeModalById(modalId) {
-  document.getElementById(modalId).classList.remove('open');
-}
-
-// ── POS PAGE ACCESS ──
-// Hook into nav: add POS as special entry from home page
-function openPOSPage() {
-  showPage('page-pos');
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-}
-
-// Add POS button to bottom of homepage dynamically
-document.addEventListener('DOMContentLoaded', () => {
-  const homeContent = document.getElementById('page-home');
-  const posBtn = document.createElement('div');
-  posBtn.style.cssText = 'padding:0 20px 20px';
-  posBtn.innerHTML = `
-    <div style="border:1px dashed rgba(42,157,92,0.3);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer" onclick="openPOSPage()">
-      <div style="font-size:24px;margin-bottom:6px">🏪</div>
-      <div style="font-size:14px;font-weight:700;color:var(--accent-green)">店家掃碼 POS</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">店家專用 · 掃碼核銷 · 對帳報表</div>
-    </div>
-  `;
-  homeContent.insertBefore(posBtn, homeContent.querySelector('.steps-bar').nextSibling);
-});
+// ════════════ MODAL HELPERS ════════════
+function closeModal(e, id) { if (e.target === document.getElementById(id)) closeModalId(id); }
+function closeModalId(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open')); });
 </script>
 </body>
 </html>
